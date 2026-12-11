@@ -1,0 +1,367 @@
+/* Fine refinements from the browser review comments. */
+.intro h2{font-size:clamp(35px,3.2vw,43px);line-height:1.08}
+.intro-img .photo,.about-photo-wrap>.photo{border-radius:10px}
+.button.outline{border:1px solid #545556;border-radius:10px;background:#545556;color:#FFFFFF;padding:12px 19px;font-size:16px}
+.button.outline:hover{background:#545556;border-color:#545556;color:#FFFFFF}
+#ueber .underlink{font-size:16px}
+.about-note{position:absolute;right:0;bottom:38px;padding:15px 20px;background: rgba(247,248,231,0.95);color:#545556}
+.about-note strong{font:500 17px var(--serif);color:#545556}
+.about-note p{margin:3px 0 0;font:14px/1.4 var(--sans);color:#545556}
+.marquee .photo{width:250px;height:215px}
+@media(max-width:760px){.marquee .photo{width:210px;height:175px}.intro h2{font-size:clamp(34px,8.2vw,42px)}}
+
+/* Latest browser review refinements. */
+.intro{grid-template-columns:1fr .9fr;gap:5%}
+.intro h2{font-size:clamp(34px,3vw,41px);line-height:1.12;max-width:100%}
+.tags{gap:9px;margin:22px 0}
+.tags span{border:1px solid #F7F8E7;border-radius:999px;background:#F7F8E7;padding:8px 12px;font-size:12px;line-height:1.35;color:#545556}
+.services .button.all{border-radius:10px;font-size:16px;padding:13px 19px}
+.fit-grid .underlink,.quote .underlink{font-size:16px}
+.test-top>div:last-child{font:400 22px/1 var(--sans);letter-spacing:.16em;color:#545556;white-space:nowrap}
+.cta .button.light,.footer-top .button.dark{border-radius:10px}
+@media(max-width:760px){.intro{grid-template-columns:1fr;gap:32px}.intro h2{font-size:clamp(34px,8.2vw,42px)}}
+
+/* Reference-led photography and section layouts. */
+.hero.wrap{background-image:url('hero-blossom.png');background-position:center 47%;background-size:cover}
+.hero.wrap:before{background:linear-gradient(90deg, rgba(84,85,86,0.78), rgba(84,85,86,0.48) 47%, rgba(84,85,86,0.18) 76%, rgba(84,85,86,0.53)),linear-gradient(0deg, rgba(84,85,86,0.65),transparent 46%, rgba(84,85,86,0.22))}
+.nature{background-image:url('coaching-reflection.png')!important;background-position:35% center!important}
+.stories{display:block;padding-top:clamp(78px,9vw,128px);padding-bottom:clamp(78px,9vw,128px)}
+.stories-head{display:flex;justify-content:space-between;align-items:end;gap:40px;padding-bottom:32px;border-bottom:1px solid #F7F8E7}
+.stories-head .eyebrow,.approach-copy>.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #F7F8E7;background:#F7F8E7;border-radius:30px;padding:7px 13px;color:#545556}
+.stories-head .eyebrow:before,.approach-copy>.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:#545556;box-shadow:0 0 0 4px  rgba(84,85,86,0.141)}
+.stories-head h2{font:400 clamp(38px,4.2vw,58px)/1.02 var(--sans);letter-spacing:-.055em;margin:18px 0 0;color:#545556}
+.stories-head h2 em{font-style:normal;color:#F7F8E7}
+.stories-head>p{max-width:340px;margin:0 3% 4px 0;color:#545556;font-size:14px;line-height:1.65}
+.stories-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(42px,7vw,90px);align-items:center;padding-top:54px}
+.story-visual{position:relative;min-height:450px}
+.story-photo{position:absolute;inset:0 7% 0 0;border-radius:22px;background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85');background-position:center 55%}
+.story-focus{position:absolute;left:22px;top:24px;width:min(245px,70%);padding:19px 19px 16px;border:1px solid  rgba(255,255,255,0.29);border-radius:18px;background: rgba(84,85,86,0.76);backdrop-filter:blur(12px);color:#F7F8E7;box-shadow:0 16px 40px  rgba(84,85,86,0.2)}
+.story-focus small{display:block;color:#F7F8E7;font-size:10px;margin-bottom:14px}
+.story-focus span{display:block;font-size:13px;font-weight:500;margin:9px 0 7px}
+.story-focus i{display:block;width:100%;height:2px;background: rgba(255,255,255,0.278);position:relative}
+.story-focus i:after{content:"";display:block;width:76%;height:2px;background:#F7F8E7}
+.story-focus i:nth-of-type(2):after{width:58%}
+.story-quote{padding:18px 0;color:#545556}
+.story-quote>b{font:52px/.8 var(--sans);color:#545556}
+.story-quote blockquote{font:400 clamp(23px,2.5vw,34px)/1.35 var(--sans);letter-spacing:-.035em;margin:22px 0 34px}
+.story-author{border-top:1px solid #F7F8E7;padding-top:20px;display:flex;align-items:center;gap:14px}
+.story-author>span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#F7F8E7;color:#545556;font:600 13px var(--sans)}
+.story-author strong,.story-author small{display:block}.story-author strong{font-size:14px;font-weight:500}.story-author small{color:#545556;font-size:12px;margin-top:2px}
+.approach-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(48px,9vw,130px);align-items:center}
+.approach-visual{height:590px;max-width:400px;position:relative;margin:auto;width:100%}
+.approach-photo{height:100%;width:100%;border-radius:48% 48% 45% 45%;background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=85');background-position:center 30%}
+.approach-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;background:#F7F8E7;color:#545556;border-radius:30px;font-size:12px;box-shadow:0 8px 28px  rgba(84,85,86,0.102)}
+.chip-one{top:29%;right:-20px}.chip-two{left:-20px;top:65%}
+.approach-copy>.eyebrow{margin-top:0}
+.approach-copy h2{font:400 clamp(39px,4.3vw,59px)/1.02 var(--sans);letter-spacing:-.055em;margin:22px 0 24px;color:#545556}
+.approach-copy h2 em{font-style:normal;color:#F7F8E7}
+.approach-copy h3{font:500 18px/1.4 var(--sans);margin:0 0 12px;color:#545556}
+.approach-copy>p:not(.eyebrow){max-width:640px;color:#545556;font-size:14px;line-height:1.7;margin:0 0 13px}
+.approach-rows{margin-top:31px;border-top:1px solid #F7F8E7}
+.approach-rows>div{display:grid;grid-template-columns:90px 1fr 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #F7F8E7}
+.approach-rows small{font-size:10px;letter-spacing:.08em;color:#545556}
+.approach-rows strong{font-size:17px;font-weight:500;color:#545556}
+.approach-rows span{font-size:12px;line-height:1.5;color:#545556}
+@media(max-width:760px){.hero.wrap{background-position:38% center}.hero.wrap:before{background:linear-gradient(90deg, rgba(84,85,86,0.859), rgba(84,85,86,0.584) 75%),linear-gradient(0deg, rgba(84,85,86,0.8),transparent 45%, rgba(84,85,86,0.208))}.stories-head{display:block}.stories-head>p{margin:20px 0 0}.stories-grid{grid-template-columns:1fr;gap:25px;padding-top:34px}.story-visual{min-height:360px}.story-quote{padding:10px 0}.approach-grid{grid-template-columns:1fr;gap:45px}.approach-visual{height:min(124vw,520px);max-width:340px}.approach-copy h2{font-size:clamp(38px,9vw,52px)}.approach-rows>div{grid-template-columns:60px 1fr;gap:8px}.approach-rows span{grid-column:2}.chip-one{right:-9px}.chip-two{left:-9px}}
+
+/* Service cards now use the rounded editorial article-card reference. */
+.services.wrap{width:100%;max-width:none;margin:0;padding:clamp(76px,8vw,118px) max(var(--gutter),calc((100% - 1280px)/2));background:var(--brand-light)}
+.services .section-head{max-width:1280px;margin:0 auto 42px;align-items:end}
+.services .section-head h2{font-size:clamp(40px,4.5vw,62px);line-height:1.02}
+.services .section-head>p{max-width:290px;font-size:13px;line-height:1.65}
+.services .cards{max-width:1280px;margin:auto;gap:20px;align-items:stretch}
+.services .cards article{display:flex;flex-direction:column;min-width:0;padding:10px 10px 0;border:1px solid #F7F8E7;border-radius:23px;background:#FFFFFF;overflow:hidden;box-shadow:0 8px 26px  rgba(84,85,86,0.031);transition:transform .3s ease,box-shadow .3s ease}
+.services .cards article:hover{transform:translateY(-5px);box-shadow:0 16px 36px  rgba(84,85,86,0.078)}
+.services .service-img{height:auto;aspect-ratio:1.46;border-radius:16px;overflow:hidden;margin:0 0 17px;background-position:center;background-size:cover}
+.services .service-img b{top:15px;left:15px;width:38px;height:38px;background:#FFFFFF;color:#545556;font-size:12px}
+.service-card-kicker{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 12px 10px}
+.service-card-kicker small{display:block;color:#545556;font:700 10px/1.35 var(--sans);letter-spacing:.09em}
+.service-card-kicker span{color:#545556;font-size:11px;white-space:nowrap}
+.services .cards h3{min-height:2.35em;margin:0 12px 10px;color:#545556;font:400 clamp(22px,2vw,27px)/1.12 var(--serif);letter-spacing:-.025em}
+.services .cards article>p{min-height:60px;margin:0 12px 21px;color:#545556;font-size:13px;line-height:1.55}
+.service-card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding:15px 12px 17px;border-top:1px solid #F7F8E7;color:#545556;font-size:12px}
+.service-card-footer>a{display:inline-flex;align-items:center;gap:9px;color:#545556;font-size:13px;font-weight:600;white-space:nowrap}
+.service-card-footer i{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#C7D301;color:#545556;font-style:normal;font-size:15px;transition:transform .2s ease}
+.service-card-footer>a:hover i{transform:translate(2px,-2px)}
+.services .button.all{display:flex;width:max-content;margin:32px auto 0;border-radius:10px;font-size:16px}
+.service-card-footer i{background:#C7D301;color:#545556}
+.cta .button.light{font-size:16px}
+@media(max-width:760px){.services.wrap{padding:72px var(--gutter)}.services .section-head{margin-bottom:30px}.services .cards{grid-template-columns:1fr;gap:18px}.services .service-img{aspect-ratio:1.55}.services .cards h3{min-height:0;font-size:25px}.services .cards article>p{min-height:0}.service-card-footer{padding-top:13px}.services .button.all{margin-left:0}}
+
+/* Add a little more top breathing room around the hero and floating nav. */
+.header{top:23px}
+.hero.wrap{margin-top:16px}
+@media(max-width:760px){.header{top:16px}.hero.wrap{margin-top:12px}}
+
+/* Final CTA composition follows the supplied SOVARA split-panel reference. */
+.cta{height:auto;min-height:620px;margin:24px 12px 0;border-radius:26px;display:flex;align-items:center;overflow:hidden;text-align:left}
+.cta-photo{background-position:center 52%;background-size:cover}
+.cta .shade{background:linear-gradient(90deg, rgba(84,85,86,0.88) 0%, rgba(84,85,86,0.7) 47%, rgba(84,85,86,0.39) 100%),linear-gradient(0deg, rgba(84,85,86,0.3),transparent 55%)}
+.cta-content.wrap{position:relative;width:min(calc(100% - 96px),1280px);display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;padding:80px 0}
+.cta-content.wrap{max-width:1280px}
+.cta-copy{max-width:680px}
+.cta-copy>.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid  rgba(255,255,255,0.278);border-radius:30px;background: rgba(255,255,255,0.125);color:#F7F8E7}
+.cta-copy>.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand-primary);box-shadow:0 0 0 4px  rgba(199,211,1,0.208)}
+.cta .cta-copy h2{font:400 clamp(44px,5.3vw,74px)/1.02 var(--sans);letter-spacing:-.055em;margin:24px 0 20px;color:#FFFFFF}
+.cta .cta-copy h2 em{font-style:normal;color:var(--brand-primary)}
+.cta-copy>p:not(.eyebrow){max-width:570px;margin:0;color:#F7F8E7;font-size:15px;line-height:1.7}
+.cta .actions{justify-content:flex-start;gap:12px;margin-top:28px}
+.cta .button.light,.cta .button.glass{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:13px 20px;font-size:16px;line-height:1.3}
+.cta .button.light{background:#F7F8E7;border-color:#F7F8E7;color:#545556}
+.cta .button.light span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#F7F8E7;color:#545556}
+.cta .button.glass{background: rgba(255,255,255,0.133);border-color: rgba(255,255,255,0.345);color:#FFFFFF}
+.cta .button.glass span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background: rgba(255,255,255,0.137);color:var(--brand-primary)}
+.cta .actions>a:last-child{border-bottom:0}
+@media(max-width:760px){.cta{min-height:0;margin:18px 9px 0;border-radius:22px}.cta-content.wrap{width:calc(100% - 48px);grid-template-columns:1fr;gap:0;padding:64px 0}.cta .cta-copy h2{font-size:clamp(40px,10vw,58px)}.cta-copy>p:not(.eyebrow){font-size:14px}.cta .actions{align-items:flex-start;flex-direction:column;gap:12px}.cta .button.light,.cta .button.glass{min-height:48px;font-size:15px}}
+.intro-img .photo{width:100%}
+.portrait{background-image:url('claudia-boschung.png')!important;background-position:center 28%!important}
+
+/* Brand-colored editorial footer based on the supplied reference. */
+footer{background:#545556;color:#F7F8E7;padding:78px 0 24px}
+.footer-wrap{max-width:1280px}
+.footer-columns{grid-template-columns:1.12fr .68fr 1.08fr .92fr;gap:clamp(28px,5vw,72px);padding:0 0 52px}
+.footer-intro h2{margin:0 0 18px;font:400 clamp(30px,3vw,42px)/1.04 var(--serif);letter-spacing:-.035em;color:#F7F8E7}
+.footer-intro h2 em{color:var(--brand-primary)}
+.footer-intro p{max-width:300px;margin:0 0 22px;color:#F7F8E7;font-size:14px;line-height:1.7}
+.footer-cta{display:inline-flex;align-items:center;gap:16px;padding:11px 14px 11px 18px;border-radius:999px;background:var(--brand-primary);color:#545556;font-size:14px;font-weight:600}
+.footer-cta span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#545556;color:var(--brand-primary)}
+.footer-columns>div:not(.footer-intro){padding-top:4px}
+.footer-columns small{display:block;margin:0 0 18px;color:var(--brand-primary);font-size:11px;letter-spacing:.12em}
+.footer-columns a,.footer-columns p{display:block;margin:0 0 12px;color:#F7F8E7;font-size:13px;line-height:1.6}
+.footer-columns a:hover,.footer-bottom a:hover{color:var(--brand-primary)}
+.footer-brand-row{display:flex;justify-content:center;align-items:center;gap:48px;padding:38px 0 42px;border-bottom:1px solid  rgba(255,255,255,0.169)}
+.footer-brand-row>p{margin:0;color:#F7F8E7;font:400 clamp(24px,2.4vw,34px)/1.18 var(--serif)}
+.footer-brand-row>p em{color:var(--brand-primary)}
+.footer-logo-large{display:block;width:min(58%,680px);padding:13px 16px;border-radius:7px;background:#F7F8E7;line-height:0}
+.footer-logo-large img{display:block;width:100%;height:auto}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:0;color:#F7F8E7;font-size:11px}
+.footer-bottom>span:nth-child(2){display:flex;gap:18px}
+.footer-bottom a{display:inline-block;color:#F7F8E7;font-size:11px}
+@media(max-width:760px){footer{padding:58px 0 22px}.footer-columns{grid-template-columns:1fr 1fr;gap:34px 22px;padding-bottom:36px}.footer-intro{grid-column:1/-1}.footer-intro p{max-width:420px}.footer-columns small{margin-bottom:13px}.footer-columns a,.footer-columns p{font-size:12px}.footer-brand-row{align-items:center;flex-direction:column;gap:23px;padding:29px 0 32px}.footer-logo-large{width:min(100%,520px)}.footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}.footer-bottom>span:nth-child(2){flex-wrap:wrap;gap:15px}}
+/* Portrait follows the rounded rectangular image treatment used across the site. */
+.about-photo-wrap>.portrait{border-radius:10px!important;background-position:center 28%!important}
+.about-photo-wrap{overflow:visible}
+.about-note{display:none!important}
+
+/* Keep footer actions on one line and let the transparent mark sit on the footer. */
+.footer-columns .footer-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:max-content;max-width:100%;padding:11px 14px 11px 18px;white-space:nowrap;color:#545556;background:#C7D301;font-size:16px;line-height:1.25}
+.footer-columns .footer-cta span{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;margin:0;border-radius:50%;background:#545556;color:#C7D301}
+.footer-logo-large{padding:0;border-radius:0;background:transparent}
+.header{top:34px}
+.hero.wrap{margin-top:18px}
+@media(max-width:760px){.header{top:24px}.hero.wrap{margin-top:12px}.footer-columns .footer-cta{font-size:16px}}
+/* Use pure white as the page surface throughout, retaining photo-led hero/CTA backgrounds. */
+:root{--page-bg:#FFFFFF;--brand-light:#FFFFFF;--surface:#FFFFFF}
+html,body,main{background-color:#FFFFFF}
+.philosophy,.process,.fit,.services.wrap,.about,.stories,footer{background-color:#FFFFFF!important}
+.header{background:rgba(255,255,255,.96);border-color:rgba(84,85,86,.24)}
+.header nav a,.header .brand{color:#292D2B}
+.header .menu i{background:#545556}
+footer{color:#545556}
+.footer-intro h2,.footer-brand-row>p,.footer-columns a,.footer-columns p,.footer-bottom,.footer-bottom a{color:#545556}
+.footer-intro p{color:#545556}
+.footer-logo-large img{filter:none}
+
+.footer-brand-row{border-color:rgba(84,85,86,.24)}
+@media(max-width:760px){.header{background:rgba(255,255,255,.96)}}
+/* Match the portrait to the site's rectangular image cards. */
+.approach-visual{height:590px;max-width:400px}
+.approach-photo{border-radius:10px!important;background-position:center 30%}
+@media(min-width:761px){.header nav>a:not(.nav-cta),.header nav .dropdown>a{color:#292D2B!important}}
+/* Align testimonial typography with the site's editorial heading system. */
+.stories-head h2{font:400 clamp(39px,4.1vw,57px)/1.1 var(--serif);letter-spacing:-.035em;color:#545556}
+.stories-head h2 em{font-style:italic;color:#C7D301}
+.stories-head>p{color:#545556}
+.story-quote{background:#FFFFFF;color:#545556}
+.story-quote>b{color:#C7D301}
+.story-quote blockquote{font:400 clamp(23px,2.5vw,34px)/1.35 var(--serif);letter-spacing:-.025em;color:#545556}
+.story-author{border-color:rgba(84,85,86,.24)}
+.story-author strong,.story-author small{color:#545556}
+@media(max-width:760px){.stories-head h2{font-size:clamp(36px,9vw,50px)}}
+/* Keep the coaching-approach typography consistent with the other sections. */
+.approach-copy h2{font:400 clamp(39px,4.1vw,57px)/1.1 var(--serif);letter-spacing:-.035em;color:#545556}
+.approach-copy h2 em{font-style:italic;color:#C7D301}
+.approach-copy h3,.approach-copy>p:not(.eyebrow),.approach-rows strong{color:#545556}
+.approach-rows span,.approach-rows small{color:#545556}
+/* Subtle background rhythm added to selected full-width sections. */
+.philosophy,.stories,.services.wrap,.process,.gallery{background-color:#F7F8E7!important}
+.stories{width:100%;max-width:none;margin:0;padding-left:max(var(--gutter),calc((100% - 1280px)/2));padding-right:max(var(--gutter),calc((100% - 1280px)/2))}
+/* Let the testimonial quote sit directly on its cream section background. */
+.story-quote{background:transparent!important}
+/* Separate the coaching philosophy section from the cream testimonials section. */
+.philosophy{background-color:#FFFFFF!important}
+
+/* Editorial introduction, meditative approach image, and consistent about CTA. */
+.intro{grid-template-columns:1fr .72fr;gap:11%;align-items:center}
+.intro-heading h2{max-width:620px}
+.intro-copy{max-width:530px}
+.intro-copy p{margin:0 0 18px}
+.intro-copy .intro-emphasis{font:500 17px/1.45 var(--sans);color:#545556;margin:22px 0}
+.intro-copy .underlink{display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid #545556;padding:0 0 4px;font-size:14px}
+.words{display:none!important}
+.approach-photo{background-image:url('coaching-meditation.png')!important;background-position:center 52%!important}
+#ueber .about-link{display:inline-flex;align-items:center;margin-top:5px;border-radius:10px;background:#545556;color:#FFFFFF;border-color:#545556;padding:13px 19px;font-size:16px;line-height:1.3}
+#ueber .about-link:hover{background:#545556;color:#FFFFFF;border-color:#545556}
+@media(max-width:760px){.intro{grid-template-columns:1fr;gap:22px}.intro-copy{max-width:620px}.intro-copy .intro-emphasis{font-size:16px}}
+
+.intro-copy .intro-link{display:inline-flex;align-items:center;margin-top:2px;border-radius:10px;background:#545556;color:#FFFFFF;border-color:#545556;padding:13px 19px;font-size:16px;line-height:1.3}
+.intro-copy .intro-link:hover{background:#545556;color:#FFFFFF;border-color:#545556}
+
+/* Process section styled after the supplied three-card reference, with Boschung type and palette. */
+.process{background:#F7F8E7!important;padding:clamp(72px,9vw,120px) 0}
+.process-heading{max-width:680px;margin:0 auto 48px;text-align:center}
+.process-heading .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #F7F8E7;background:#FFFFFF;border-radius:30px;padding:7px 13px;color:#545556}
+.process-heading .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:#C7D301}
+.process-heading h2{margin:18px 0 14px;font:400 clamp(38px,4.2vw,58px)/1.06 var(--serif);color:#545556}
+.process-heading h2 em{color:#C7D301}
+.process-heading>p:last-child{max-width:520px;margin:0 auto;color:#545556;font-size:15px;line-height:1.65}
+.process .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0}
+.process .steps article{min-height:285px;padding:25px 26px 28px;border:1px solid #F7F8E7;border-radius:22px;background:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.process .step-card-top{display:flex;align-items:flex-start;justify-content:space-between}
+.process .step-card-top>span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#545556;color:#C7D301;font:22px/1 var(--sans)}
+.process .step-card-top small{font:400 42px/.95 var(--serif);color:#F7F8E7}
+.process .steps h3{font:400 25px/1.2 var(--serif);color:#545556;margin:0 0 10px}
+.process .steps p{font-size:14px;line-height:1.6;color:#545556;margin:0;max-width:340px}
+.process-cta{display:flex;width:max-content;margin:34px auto 0;border-radius:10px;background:#545556;color:#FFFFFF;border-color:#545556;padding:13px 19px;font-size:16px}
+.process-cta:hover{background:#545556;color:#FFFFFF;border-color:#545556}
+@media(max-width:900px){.process .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.process-heading{margin-bottom:32px}.process-heading h2{font-size:clamp(37px,9vw,48px)}.process-heading>p:last-child{font-size:14px}.process .steps{grid-template-columns:1fr;gap:14px}.process .steps article{min-height:230px;padding:22px;gap:32px}.process .step-card-top small{font-size:36px}.process .steps h3{font-size:23px}}
+
+/* Background cleanup from the latest section comments. */
+.stories{background-color:#FFFFFF!important}
+.fit{background-color:#F7F8E7!important}
+.services.wrap{background-color:#FFFFFF!important}
+
+/* Consistent 100px separation between top-level homepage sections. */
+main>section:not(:last-child){margin-bottom:100px}
+
+/* Remove the 100px gaps at the four transitions marked in the review. */
+.intro,#stimmen,#methode,.process{margin-bottom:0!important}
+
+/* Keep the final CTA photo sharp instead of heavily veiled or backdrop-blurred. */
+.cta .shade{background:linear-gradient(90deg,rgba(83,85,87,.48) 0%,rgba(83,85,87,.27) 55%,rgba(83,85,87,.12) 100%),linear-gradient(0deg,rgba(83,85,87,.16),transparent 58%)}
+
+/* Set the intro-to-testimonials content gap to exactly 100px. */
+.intro.section{padding-bottom:50px!important}
+#stimmen.stories{padding-top:50px!important}
+
+/* Dark process cards with high-contrast Boschung palette accents. */
+.process .steps article{background:#545556;border-color:#545556}
+.process .step-card-top>span{background:#C7D301;color:#545556}
+.process .step-card-top small{color:#C7D301}
+.process .steps h3,.process .steps p{color:#FFFFFF}
+
+/* Keep the process cards light; apply the dark color change to numbers only. */
+.process .steps article{background:#FFFFFF;border-color:#F7F8E7}
+.process .step-card-top>span{background:#545556;color:#C7D301}
+.process .step-card-top small{color:#545556}
+.process .steps h3{color:#545556}
+.process .steps p{color:#545556}
+/* Reusable brand button system for every primary CTA and card action. */
+:root{--cta-pill-bg:#C7D301;--cta-pill-text:#545556;--cta-pill-icon-bg:#545556;--cta-pill-icon:#C7D301;--cta-pill-height:52px;--cta-pill-icon-size:38px;--cta-pill-pad:6px 7px 6px 22px;--cta-pill-gap:20px}
+a.site-button,body .hero .actions>a.site-button,body .cta .actions>a.site-button,body .intro-copy>a.site-button,body .services>a.site-button,body .process>a.site-button,body #ueber>a.site-button,body #ueber .reveal>a.site-button,body .footer-intro>a.site-button,body .header nav>a.site-button,body .service-card-footer>a.site-button{display:inline-flex!important;align-items:center!important;justify-content:space-between!important;gap:var(--cta-pill-gap)!important;min-height:var(--cta-pill-height)!important;height:var(--cta-pill-height)!important;width:max-content!important;max-width:100%;padding:var(--cta-pill-pad)!important;border:1px solid var(--cta-pill-bg)!important;border-radius:999px!important;background:var(--cta-pill-bg)!important;color:var(--cta-pill-text)!important;font:500 14px/1.2 var(--sans)!important;letter-spacing:0!important;text-align:left!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease!important}
+a.site-button::after{content:"↗";display:grid;flex:0 0 var(--cta-pill-icon-size);place-items:center;width:var(--cta-pill-icon-size);height:var(--cta-pill-icon-size);border-radius:50%;background:var(--cta-pill-icon-bg);color:var(--cta-pill-icon);font:500 17px/1 var(--sans);transition:transform .22s ease}
+a.site-button>span:not(.button-label),a.site-button>i{display:none!important}
+a.site-button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(84,85,86,.18)!important}
+a.site-button:hover::after{transform:translate(1px,-1px)}
+a.site-button:active{transform:translateY(0);box-shadow:none!important}
+a.site-button:focus-visible{outline:2px solid #545556!important;outline-offset:3px}
+@media(max-width:760px){:root{--cta-pill-height:52px;--cta-pill-icon-size:38px;--cta-pill-pad:6px 7px 6px 18px;--cta-pill-gap:14px}body .header nav>a.site-button{align-self:flex-start;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){a.site-button,a.site-button::after{transition:none!important}}
+
+/* White icon disc with the brand lime arrow on the shared CTA buttons. */
+:root{--cta-pill-icon-bg:#FFFFFF;--cta-pill-icon:#C7D301}
+
+/* FAQ section follows the supplied two-column editorial layout and Boschung palette. */
+.faq-section{background:#F7F8E7;padding:clamp(76px,9vw,120px) 0}
+.faq-layout{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr);gap:clamp(48px,8vw,110px);align-items:start}
+.faq-intro>.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #F7F8E7;border-radius:999px;background:#FFFFFF;padding:7px 13px;color:#545556}
+.faq-intro>.eyebrow:before{content:"";width:9px;height:9px;border-radius:50%;background:#C7D301}
+.faq-intro h2{margin:20px 0 20px;font:400 clamp(38px,4vw,54px)/1.08 var(--serif);letter-spacing:-.035em;color:#545556}
+.faq-intro h2 em{color:#C7D301}
+.faq-intro>p:not(.eyebrow){max-width:430px;margin:0 0 24px;color:#545556;font-size:15px;line-height:1.7}
+.faq-list{display:grid;gap:12px}
+.faq-list details{overflow:hidden;border:1px solid #F7F8E7;border-radius:19px;background:#FFFFFF}
+.faq-list summary{display:flex;min-height:76px;align-items:center;justify-content:space-between;gap:20px;padding:16px 22px;list-style:none;cursor:pointer;color:#545556;font:600 16px/1.4 var(--sans)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary>span{display:grid;flex:0 0 36px;place-items:center;width:36px;height:36px;border-radius:50%;background:#C7D301;color:#545556;font:400 23px/1 var(--sans);transition:transform .2s ease}
+.faq-list details[open] summary>span{transform:rotate(45deg)}
+.faq-list details>p{margin:0;padding:0 22px 21px;color:#545556;font-size:14px;line-height:1.65}
+@media(max-width:760px){.faq-section{padding:70px 0}.faq-layout{grid-template-columns:1fr;gap:34px}.faq-intro h2{font-size:clamp(38px,9vw,50px)}.faq-intro>p:not(.eyebrow){font-size:14px}.faq-list summary{min-height:68px;padding:14px 16px;font-size:15px}.faq-list details>p{padding:0 16px 18px;font-size:13px}}
+
+/* Match shared CTA arrows to their label color and refine service-card fit. */
+:root{--cta-pill-icon:#545556}
+.services .cards h3{font-size:clamp(21px,1.9vw,25px)}
+.services .cards article>p{font-size:12px}
+.service-card-footer{gap:8px}
+.service-card-footer>span{max-width:94px;font-size:11px;line-height:1.4}
+.service-card-footer>a{gap:7px;font-size:12px}
+.service-card-footer i{flex:0 0 28px;width:28px;height:28px}
+@media(max-width:760px){.services .cards h3{font-size:23px}.service-card-footer>span{max-width:110px}}
+
+/* Slightly heavier arrow glyph for clearer contrast in every shared CTA. */
+a.site-button::after{font-weight:700;-webkit-text-stroke:.35px currentColor}
+
+/* Center the consultation CTA below the three process cards. */
+.process .process-cta{display:flex!important;margin-left:auto!important;margin-right:auto!important}
+
+/* Give the desktop header enough width so nav labels remain neatly on one line. */
+@media(min-width:761px){
+  .header{width:min(92%,1100px);gap:16px;padding-left:16px;padding-right:16px}
+  .header .brand{flex:0 0 auto}
+  .header nav{flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap;gap:clamp(12px,1.4vw,18px)}
+  .header nav>a:not(.nav-cta),.header nav .dropdown>a{white-space:nowrap}
+}
+
+/* Match the final CTA heading to the site's editorial serif heading style. */
+.cta .cta-copy h2{font-family:var(--serif);letter-spacing:-.035em}
+.cta .cta-copy h2 em{font-style:italic}
+
+/* Align the hero headline font with the site's serif section headings. */
+.hero h1{font-family:var(--serif);letter-spacing:-.035em}
+.hero h1 em{font-style:italic}
+
+
+/* Keep emphasized copy upright throughout the site. */
+em{font-style:normal!important}
+
+
+/* Bring the About section portrait and copy closer together. */
+@media(min-width:761px){.about{column-gap:7%}}
+
+
+/* Set the gap between testimonials and services to 100px total. */
+.stories{padding-bottom:50px!important}
+.services.wrap{padding-top:50px!important}
+
+
+/* Keep 100px total between the About and FAQ sections. */
+#ueber.about{padding-bottom:50px!important}
+#fragen.faq-section{padding-top:50px!important}
+
+
+/* Remove the dark overlay from the hero banner. */
+.hero.wrap:before{background:none!important}
+
+
+/* Keep the highlighted middle service title on one line on desktop. */
+@media(min-width:900px){.services .cards article:nth-child(2) h3{font-size:clamp(18px,1.6vw,22px);white-space:nowrap}}
+
+
+@media(min-width:900px){.services .cards article:nth-child(3) h3{font-size:clamp(18px,1.6vw,22px);white-space:nowrap}}
+
+
+@media(min-width:900px){.services .cards article:first-child h3{font-size:clamp(18px,1.6vw,22px);white-space:nowrap}}
+
+
+@media(min-width:900px){.services .cards h3{min-height:1.2em;margin-bottom:14px}}
+
+
+.services>a.button.all.site-button{display:flex!important;margin:32px auto 0!important}
+
+
+/* Align the offers dropdown label and chevron within the header menu. */
+.header nav .dropdown>a{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.header nav .dropdown .nav-chevron{display:inline-block;font-size:.82em;line-height:1;transform:translateY(-1px)}
+@media(min-width:1101px){.header nav{gap:clamp(16px,1.45vw,27px)}}
+
