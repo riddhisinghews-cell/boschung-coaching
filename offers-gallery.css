@@ -36,3 +36,6 @@ body.inner-page.offers-page .offer-card:focus-within a{color:#f4f4f1}
 @media(max-width:800px){.offers-page .offers-grid{gap:16px}}
 @media(max-width:700px){.offers-page .offer-card-media{aspect-ratio:1.8}.offers-page .offer-card-content{padding:16px 12px 12px}}
 @media(prefers-reduced-motion:reduce){.offers-page .offer-card,.offers-page .offer-card-media img{transition:none}}
+
+/* Circular arrows follow the diagonal icon used in the footer. */
+.offers-page .offer-card-content a .offer-arrow svg{width:15px;height:15px}
