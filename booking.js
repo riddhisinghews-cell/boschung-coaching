@@ -32,8 +32,8 @@
   const daysEl = find("[data-days]"), status = find("[data-status]"), slotsEl = find("[data-slots]");
   const form = find("[data-form]"), error = find("[data-error]"), result = find("[data-result]");
   const prev = find("[data-prev]"), next = find("[data-next]"), retry = find("[data-retry]");
-  const submit = find("[data-submit]"), proposal = document.querySelector("[data-booking-proposal]");
-  const cta = section.querySelector("[data-booking-cta]");
+  const submit = find("[data-submit]"), submitLabel = find("[data-submit-label]");
+  const proposal = find("[data-booking-proposal]"), emailReady = find("[data-email-ready]");
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const today = ["year", "month", "day"].map(t => parts.find(p => p.type === t).value).join("-");
   const current = Number(today.slice(0, 4)) * 12 + Number(today.slice(5, 7)) - 1;
@@ -78,7 +78,6 @@
       button.addEventListener("click", () => {
         if (busy) return;
         selectedTime = time; renderSlots(); result.hidden = true; error.hidden = true;
-        find("[data-selected]").textContent = dateLabel(time) + ", " + timeLabel(time) + " Uhr · Europe/Zurich";
         syncForm();
         form.querySelector("input").focus();
       });
@@ -86,10 +85,14 @@
     }
   }
   function syncForm() {
-    submit.disabled = busy || !configured || !selectedTime;
+    submit.disabled = busy;
+    find("[data-form-title]").textContent = selectedTime ? "Ihre Angaben" : "Kein passender Termin?";
     find("[data-selected]").textContent = selectedTime
       ? dateLabel(selectedTime) + ", " + timeLabel(selectedTime) + " Uhr · Europe/Zurich"
-      : "Bitte wählen Sie einen verfügbaren Termin, um zu buchen.";
+      : "Hinterlassen Sie mir eine Nachricht. Gemeinsam finden wir einen passenden Zeitpunkt.";
+    form.elements.message.required = !selectedTime;
+    submitLabel.textContent = selectedTime ? "Termin buchen" : "E-Mail vorbereiten";
+    emailReady.hidden = true;
   }
   function clearSelection() {
     selectedDay = ""; selectedTime = ""; slotsEl.hidden = true;
@@ -112,16 +115,12 @@
       if (id !== requestId) return;
       if (!response.ok) throw new Error("availability");
       configured = data.configured === true;
-      if (cta) {
-        cta.href = configured ? "#booking-calendar-title" : "kontakt.html";
-        cta.querySelector("[data-cta-label]").textContent = configured ? "Termin auswählen" : "Erstgespräch vereinbaren";
-      }
       if (month < current) {
         status.textContent = "Vergangene Monate enthalten keine buchbaren Termine.";
         renderCalendar(); syncForm(); return;
       }
       if (!configured) {
-        status.textContent = "Die Online-Buchung ist noch nicht freigeschaltet. Bitte vereinbaren Sie Ihren Termin über die Kontaktseite.";
+        status.textContent = "Die Online-Buchung ist noch nicht freigeschaltet. Sie können mir eine E-Mail-Anfrage vorbereiten.";
         renderCalendar(); syncForm(); return;
       }
       if (proposal) proposal.hidden = true;
@@ -138,9 +137,10 @@
   prev.addEventListener("click", () => { if (!busy && month > current - 12) { month--; loadMonth(-1); } });
   next.addEventListener("click", () => { if (!busy && month < current + 11) { month++; loadMonth(1); } });
   retry.addEventListener("click", () => loadMonth());
+  form.addEventListener("input", () => { emailReady.hidden = true; });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (busy || !selectedTime || !configured) return;
+    if (busy) return;
     error.hidden = true;
     const fields = new FormData(form);
     const invalid = [...form.querySelectorAll("input, textarea")].find(el =>
@@ -149,8 +149,19 @@
       error.textContent = "Bitte füllen Sie alle Pflichtfelder korrekt aus und bestätigen Sie die Datenschutzeinwilligung.";
       error.hidden = false; invalid.focus(); return;
     }
+    if (!selectedTime || !configured) {
+      const lines = [
+        "Name: " + String(fields.get("firstName") || "").trim() + " " + String(fields.get("lastName") || "").trim(),
+        "E-Mail: " + String(fields.get("email") || "").trim(),
+        ...(fields.get("phone") ? ["Telefon: " + String(fields.get("phone")).trim()] : []),
+        "", String(fields.get("message") || "").trim()
+      ];
+      find("[data-email-link]").href = "mailto:welcome@boschungcoaching.ch?subject=" +
+        encodeURIComponent("Anfrage für ein Erstgespräch") + "&body=" + encodeURIComponent(lines.join("\r\n"));
+      emailReady.hidden = false; find("[data-email-link]").focus(); return;
+    }
     const body = Object.fromEntries(fields.entries()); body.consent = fields.has("consent"); body.start = selectedTime;
-    busy = true; submit.disabled = true; submit.firstChild.textContent = "Wird gebucht … ";
+    busy = true; submit.disabled = true; submitLabel.textContent = "Wird gebucht …";
     try {
       const response = await fetch("/api/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = await response.json();
@@ -172,7 +183,7 @@
         "Die Buchung konnte nicht verlässlich abgeschlossen werden. Bitte kontaktieren Sie mich vor einem erneuten Versuch." : err.message;
       error.hidden = false;
     } finally {
-      busy = false; submit.firstChild.textContent = "Termin buchen "; syncForm(); renderCalendar();
+      busy = false; syncForm(); renderCalendar();
     }
   });
   loadMonth();

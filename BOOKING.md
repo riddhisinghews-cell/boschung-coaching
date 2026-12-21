@@ -26,6 +26,8 @@ Other pages do not include the booking widget.
    accepted booking. Pending requests are presented as pending.
 
 Without configuration, no availability is advertised and no booking can be
-created. The contact page remains available as a fallback.
+created. The enquiry form prepares a message for the visitor's email
+application addressed to welcome@boschungcoaching.ch. The visitor must send it
+from that application. No message is sent by the website itself.
 
 Run server tests with `node --experimental-default-type=module --test tests/booking.test.mjs`.
