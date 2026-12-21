@@ -1,7 +1,7 @@
 /* Requested typography for all Boschung Coaching pages. */
 :root {
   --site-h1: clamp(32px, 5.35vw, 65px);
-  --site-h2: 20px;
+  --site-h2: clamp(34px, 4.4vw, 62px);
   --site-h3: 24px;
   --site-body: 16px;
 }
