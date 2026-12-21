@@ -29,6 +29,7 @@
 .method-invitation { padding-bottom: clamp(36px, 4.5vw, 72px); }
 .method-invite-banner { background: linear-gradient(90deg, rgba(25,30,26,.88), rgba(25,30,26,.62) 55%, rgba(25,30,26,.22)), url('alpine-invitation.jpg') center / cover; color: white; border-radius: 28px; padding: clamp(28px, 4vw, 62px); overflow: hidden; }
 .method-invite-banner .eyebrow, .method-invite-banner p { color: #fff; }
+body.inner-page main .method-invite-banner :is(h2, p, .eyebrow) { color: #fff; }
 .method-invite-banner h2 { max-width: 20ch; }
 .method-invite-banner p { margin-top: 12px; }
 .method-invite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }

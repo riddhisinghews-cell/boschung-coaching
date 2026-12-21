@@ -20,6 +20,23 @@ if (!home.includes('href="booking.css"')) {
   home = home.replace("</head>", '<link rel="stylesheet" href="booking.css"><script src="booking.js" defer></script></head>');
 }
 await write("index.html", home);
+
+// Keep the Contact page booking form in sync with the homepage.
+let contact = await read("kontakt.html");
+if (contact.includes(start)) {
+  const a = contact.indexOf(start), b = contact.indexOf(end, a);
+  if (b < 0) throw Error("Missing Contact booking end marker");
+  contact = contact.slice(0, a) + start + "\n" + component + "\n" + end + contact.slice(b + end.length);
+} else {
+  const hero = contact.indexOf('<section class="extra-hero">');
+  const heroEnd = contact.indexOf("</section>", hero) + "</section>".length;
+  if (hero < 0 || heroEnd < "</section>".length) throw Error("Missing Contact hero");
+  contact = contact.slice(0, heroEnd) + "\n" + start + "\n" + component + "\n" + end + contact.slice(heroEnd);
+}
+if (!contact.includes('href="booking.css"')) {
+  contact = contact.replace("</head>", '<link rel="stylesheet" href="booking.css"><script src="booking.js" defer></script></head>');
+}
+await write("kontakt.html", contact);
 // Match the existing homepage CTA, as requested in the Angebote comment.
 let offers = await read("angebote.html");
 const old = '<section class="offers-contact">';
