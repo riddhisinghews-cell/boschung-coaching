@@ -26,13 +26,12 @@ let contact = await read("kontakt.html");
 if (contact.includes(start)) {
   const a = contact.indexOf(start), b = contact.indexOf(end, a);
   if (b < 0) throw Error("Missing Contact booking end marker");
-  contact = contact.slice(0, a) + start + "\n" + component + "\n" + end + contact.slice(b + end.length);
-} else {
-  const hero = contact.indexOf('<section class="extra-hero">');
-  const heroEnd = contact.indexOf("</section>", hero) + "</section>".length;
-  if (hero < 0 || heroEnd < "</section>".length) throw Error("Missing Contact hero");
-  contact = contact.slice(0, heroEnd) + "\n" + start + "\n" + component + "\n" + end + contact.slice(heroEnd);
+  contact = contact.slice(0, a) + contact.slice(b + end.length);
 }
+const contactOptions = contact.indexOf('<section class="extra-section reveal">');
+const optionsEnd = contact.indexOf("</section>", contactOptions) + "</section>".length;
+if (contactOptions < 0 || optionsEnd < "</section>".length) throw Error("Missing Contact options");
+contact = contact.slice(0, optionsEnd) + "\n" + start + "\n" + component + "\n" + end + contact.slice(optionsEnd);
 if (!contact.includes('href="booking.css"')) {
   contact = contact.replace("</head>", '<link rel="stylesheet" href="booking.css"><script src="booking.js" defer></script></head>');
 }
