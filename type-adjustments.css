@@ -1,0 +1,15 @@
+/* Requested typography for all Boschung Coaching pages. */
+:root {
+  --site-h1: clamp(32px, 5.35vw, 65px);
+  --site-h2: 20px;
+  --site-h3: 24px;
+  --site-body: 16px;
+}
+html body main h1 { font-size: var(--site-h1) !important; }
+html body main h2 { font-size: var(--site-h2) !important; }
+html body main h3 { font-size: var(--site-h3) !important; }
+html body main p { font-size: var(--site-body) !important; }
+html body main h1 > span,
+html body main h1 > em { font-size: inherit !important; }
+/* Keep the homepage headline within its image banner on narrow screens. */
+html body .hero .hero-intro h1 { font-size: clamp(17px, 6.05cqi, 65px) !important; }
