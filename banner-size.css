@@ -1,0 +1,71 @@
+/* Match the Method banner dimensions on About and Offers. */
+body .ab-hero,
+body.offers-page .offers-hero {
+  padding: clamp(28px, 3.5vw, 54px) 0;
+  background: var(--soft);
+}
+body .ab-hero {
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: clamp(28px, 5vw, 76px);
+  padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2));
+  align-items: center;
+}
+body.offers-page .offers-hero .wrap {
+  max-width: var(--max);
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: clamp(28px, 5vw, 76px);
+}
+body .ab-banner img,
+body.offers-page .offers-hero img {
+  display: block;
+  width: 100%;
+  height: clamp(245px, 24vw, 360px);
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 22px;
+}
+body.inner-page main .ab-intro h1,
+body.inner-page.offers-page main .offers-hero h1 {
+  font-size: clamp(32px, 4.5vw, 60px) !important;
+  line-height: 1.06;
+}
+body .ab-intro h1 .ab-title-line { white-space: normal; }
+body.offers-page .offers-hero .btn { margin-top: 18px; }
+@media (min-width: 651px) {
+  body .ab-hero,
+  body.offers-page .offers-hero {
+    display: grid;
+    align-items: center;
+    min-height: clamp(383px, calc(13.28vw + 281px), 417px);
+  }
+}
+@media (min-width: 1025px) {
+  body .ab-hero,
+  body.offers-page .offers-hero {
+    min-height: clamp(417px, calc(9.5vw + 319px), 478px);
+  }
+}
+@media (min-width: 651px) and (max-width: 800px) {
+  body .ab-hero,
+  body.offers-page .offers-hero .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: 22px;
+  }
+}
+@media (max-width: 650px) {
+  body .ab-hero,
+  body.offers-page .offers-hero {
+    display: grid;
+    align-content: center;
+    min-height: clamp(550px, calc(630px - 18vw), 600px);
+  }
+  body .ab-hero,
+  body.offers-page .offers-hero .wrap { grid-template-columns: 1fr; gap: 22px; }
+  body .ab-banner img,
+  body.offers-page .offers-hero img {
+    height: clamp(190px, 54vw, 300px);
+    border-radius: 18px;
+  }
+  body .ab-intro h1 { margin: 8px 0 12px; }
+  body.offers-page .offers-hero .eyebrow { margin-bottom: 8px; }
+}
