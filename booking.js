@@ -86,6 +86,15 @@
   }
   function syncForm() {
     submit.disabled = busy;
+    const bookingSelected = Boolean(selectedTime);
+    const enquiryName = find("[data-enquiry-name]"), bookingNames = find("[data-booking-names]"), bookingPhone = find("[data-booking-phone]");
+    enquiryName.hidden = bookingSelected;
+    form.elements.enquiryName.disabled = bookingSelected;
+    bookingNames.hidden = !bookingSelected;
+    bookingPhone.hidden = !bookingSelected;
+    form.elements.firstName.disabled = !bookingSelected;
+    form.elements.lastName.disabled = !bookingSelected;
+    form.elements.phone.disabled = !bookingSelected;
     find("[data-form-title]").textContent = selectedTime ? "Ihre Angaben" : "Kein passender Termin?";
     find("[data-selected]").textContent = selectedTime
       ? dateLabel(selectedTime) + ", " + timeLabel(selectedTime) + " Uhr · Europe/Zurich"
@@ -143,15 +152,15 @@
     if (busy) return;
     error.hidden = true;
     const fields = new FormData(form);
-    const invalid = [...form.querySelectorAll("input, textarea")].find(el =>
-      !el.checkValidity() || (el.required && el.type !== "checkbox" && !el.value.trim()));
+    const invalid = [...form.querySelectorAll("input, textarea")].find(el => !el.disabled && (
+      !el.checkValidity() || (el.required && el.type !== "checkbox" && !el.value.trim())));
     if (invalid) {
       error.textContent = "Bitte füllen Sie alle Pflichtfelder korrekt aus und bestätigen Sie die Datenschutzeinwilligung.";
       error.hidden = false; invalid.focus(); return;
     }
     if (!selectedTime || !configured) {
       const lines = [
-        "Name: " + String(fields.get("firstName") || "").trim() + " " + String(fields.get("lastName") || "").trim(),
+        "Name: " + String(fields.get("enquiryName") || "").trim(),
         "E-Mail: " + String(fields.get("email") || "").trim(),
         ...(fields.get("phone") ? ["Telefon: " + String(fields.get("phone")).trim()] : []),
         "", String(fields.get("message") || "").trim()
