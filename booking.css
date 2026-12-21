@@ -86,9 +86,10 @@ html body main .booking-widget h3, html body main .booking-form h3 {
 .booking-form .booking-consent { display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; font-size: 13px; }
 .booking-consent input { flex: 0 0 auto; width: 17px; height: 17px; accent-color: #778000; }
 .booking-consent a, .booking-email-ready a { text-decoration: underline; }
-.booking-form .btn { width: 100%; justify-content: space-between; background: var(--deep, #363736); color: #fff; }
-.booking-form .btn .btn-icon { background: var(--brand, #c7d301); color: var(--ink, #2d2e2d); }
-.booking-form .btn:hover { background: #45473d; }
+.booking-section .booking-form .btn { width: 100%; justify-content: space-between; background: var(--brand, #c7d301); border-color: var(--brand, #c7d301); color: var(--ink, #2d2e2d); }
+.booking-section .booking-form .btn .btn-icon { background: var(--ink, #2d2e2d); color: #fff; }
+.booking-section .booking-form .btn:not(:disabled):hover { background: var(--ink, #2d2e2d); border-color: var(--ink, #2d2e2d); color: #fff; }
+.booking-section .booking-form .btn:not(:disabled):hover .btn-icon { background: var(--brand, #c7d301); color: var(--ink, #2d2e2d); }
 .booking-form .btn:disabled { opacity: .6; cursor: not-allowed; }
 .booking-error { color: #a32b20; margin: 0 0 12px; font-size: 14px; }
 .booking-result, .booking-email-ready { padding: 12px; border: 1px solid var(--line, #e2e3d8); border-radius: 12px; margin-top: 16px; font-size: 14px; }
