@@ -25,10 +25,14 @@ body.inner-page.offers-page main .offers-grid .offer-card p{
 .offers-page .offer-card-content a span{width:26px;height:26px;margin:0;font-size:15px}
 .offers-page .offer-card:hover,.offers-page .offer-card:focus-within{border-color:#aeb900;transform:translateY(-3px);box-shadow:0 10px 24px #30342113}
 .offers-page .offer-card:hover img,.offers-page .offer-card:focus-within img{transform:scale(1.035)}
-.offers-page .offers-grid .offer-featured{background:var(--deep);border-color:var(--deep)}
-body.inner-page.offers-page main .offers-grid .offer-featured h3,
-body.inner-page.offers-page main .offers-grid .offer-featured p,
-body.inner-page.offers-page .offer-featured a{color:#f4f4f1}
+.offers-page .offers-grid .offer-card:hover,
+.offers-page .offers-grid .offer-card:focus-within{background:var(--deep);border-color:var(--deep)}
+body.inner-page.offers-page main .offers-grid .offer-card:hover h3,
+body.inner-page.offers-page main .offers-grid .offer-card:hover p,
+body.inner-page.offers-page main .offers-grid .offer-card:focus-within h3,
+body.inner-page.offers-page main .offers-grid .offer-card:focus-within p,
+body.inner-page.offers-page .offer-card:hover a,
+body.inner-page.offers-page .offer-card:focus-within a{color:#f4f4f1}
 @media(max-width:800px){.offers-page .offers-grid{gap:16px}}
 @media(max-width:700px){.offers-page .offer-card-media{aspect-ratio:1.8}.offers-page .offer-card-content{padding:16px 12px 12px}}
 @media(prefers-reduced-motion:reduce){.offers-page .offer-card,.offers-page .offer-card-media img{transition:none}}
