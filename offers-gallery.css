@@ -39,3 +39,52 @@ body.inner-page.offers-page .offer-card:focus-within a{color:#f4f4f1}
 
 /* Circular arrows follow the diagonal icon used in the footer. */
 .offers-page .offer-card-content a .offer-arrow svg{width:15px;height:15px}
+
+/* Offers banner */
+.offers-page .offers-hero{
+ background:var(--soft);
+ padding:clamp(42px,5.2vw,88px) 0
+}
+.offers-page .offers-hero .wrap{
+ max-width:1200px;
+ display:grid;
+ grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);
+ align-items:center;
+ gap:clamp(32px,5vw,80px)
+}
+.offers-page .offers-hero .eyebrow{margin:0 0 18px}
+body.inner-page.offers-page main .offers-hero h1{
+ margin:0 0 18px;
+ max-width:15ch;
+ text-wrap:balance
+}
+body.inner-page.offers-page main .offers-hero p{
+ max-width:46ch;
+ margin:0;
+ line-height:1.65
+}
+.offers-page .offers-hero .btn{margin-top:26px}
+.offers-page .offers-hero img{
+ width:100%;
+ height:auto;
+ aspect-ratio:1.4;
+ object-fit:cover;
+ object-position:50% 43%;
+ border-radius:24px
+}
+@media(max-width:700px){
+ .offers-page .offers-hero{padding:34px 0 40px}
+ .offers-page .offers-hero .wrap{grid-template-columns:1fr;gap:26px}
+ .offers-page .offers-hero .eyebrow{margin-bottom:12px}
+ .offers-page .offers-hero .btn{margin-top:20px}
+ .offers-page .offers-hero img{aspect-ratio:1.55;border-radius:18px}
+}
+
+body.inner-page.offers-page main .offers-hero h1{max-width:100%}
+
+@media(min-width:701px){
+ .offers-page .offers-hero .wrap{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(28px,3.5vw,56px)
+ }
+}
