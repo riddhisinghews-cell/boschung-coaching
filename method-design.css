@@ -9,7 +9,6 @@
 .method-text-link span, .method-invite-link span { transition: transform .25s ease; }
 .method-text-link:hover span, .method-invite-link:hover span { transform: translate(3px, -3px); }
 .method-hero-photo { position: relative; isolation: isolate; margin: 0; padding: 0 10px 10px 0; }
-.method-hero-photo::before { content: ""; position: absolute; z-index: -1; inset: 10px 0 0 10px; background: var(--brand); border-radius: 22px; }
 .method-hero-photo img { display: block; width: 100%; height: clamp(245px, 24vw, 360px); object-fit: cover; object-position: center 32%; border-radius: 22px; transition: filter .35s ease; }
 .method-hero-photo:hover img { filter: brightness(1.05); }
 .method-process { padding: clamp(38px, 4.5vw, 72px) 0; scroll-margin-top: 90px; }
