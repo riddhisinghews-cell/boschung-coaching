@@ -9,25 +9,29 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 64px);
-  align-items: start;
+  align-items: center;
   padding: clamp(24px, 4.5vw, 68px);
   border: 1px solid var(--line, #d9d9d0);
-  border-radius: 28px;
+  border-radius: 32px;
   background: var(--soft, #f0f0e8);
+  box-shadow: 0 20px 55px -32px #34392a40;
 }
-.booking-intro { padding: 12px 0; }
+.booking-intro { max-width: 780px; margin: 0 auto clamp(30px, 4vw, 56px); text-align: center; }
+.booking-intro .eyebrow { margin-inline: auto; }
 html body main .booking-intro h2 {
   font-size: clamp(34px, 4vw, 60px) !important;
   line-height: 1.08 !important;
   margin: 22px 0 18px !important;
   color: var(--charcoal, #303230) !important;
 }
-.booking-intro > p { color: var(--ink, #555952); line-height: 1.6; max-width: 48ch; }
+.booking-intro > p { color: var(--ink, #555952); line-height: 1.6; max-width: 64ch; margin-inline: auto; }
+.booking-details { padding: 8px clamp(0px, 1.5vw, 24px); }
+html body main .booking-details h3 { font-size: clamp(23px, 2.4vw, 32px) !important; margin: 0 !important; }
 .booking-facts { list-style: none; padding: 0; margin: 28px 0; display: grid; gap: 14px; }
 .booking-facts li { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--charcoal, #303230); }
 .booking-facts svg { width: 22px; height: 22px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: var(--brand, #c4d000); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.booking-intro .booking-proposal { font-size: 13px; border-top: 1px solid var(--line, #d9d9d0); padding-top: 16px; }
-.booking-widget { min-width: 0; background: #fff; border: 1px solid var(--line, #d9d9d0); border-radius: 22px; padding: clamp(18px, 2.5vw, 36px); }
+.booking-proposal { font-size: 13px; border-top: 1px solid var(--line, #d9d9d0); padding-top: 16px; }
+.booking-widget { min-width: 0; background: #fff; border: 1px solid var(--line, #d9d9d0); border-radius: 24px; padding: clamp(18px, 2.5vw, 36px); box-shadow: 0 24px 55px -25px #39442a38; }
 html body main .booking-widget h3 { font-size: 24px !important; line-height: 1.2 !important; margin: 0 0 4px !important; color: var(--charcoal, #303230) !important; }
 .booking-zone, .booking-status { font-size: 14px; color: var(--ink, #555952); line-height: 1.5; }
 .booking-zone { margin: 0 0 20px; }
@@ -60,10 +64,37 @@ html body main .booking-widget h3 { font-size: 24px !important; line-height: 1.2
 .booking-error { color: #a32b20; }
 .booking-result { padding: 14px; border: 1px solid var(--line, #d9d9d0); border-radius: 12px; margin-top: 16px; }
 .booking-section :focus-visible { outline: 3px solid #667000; outline-offset: 3px; }
+.booking-section .booking-month button, .booking-section .booking-days button, .booking-section .booking-slots button {
+  transition: background-color .2s ease, border-color .2s ease, transform .22s cubic-bezier(.2,.7,.2,1);
+}
+.booking-section .booking-month button:not(:disabled):hover,
+.booking-section .booking-days button:not(:disabled):hover,
+.booking-section .booking-slots button:hover { transform: translateY(-2px); border-color: #929a00; }
+.booking-form:not([hidden]), .booking-result:not([hidden]), .booking-slots:not([hidden]) {
+  animation: booking-content-in .35s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes booking-content-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+/* Framer-style word reveal, followed by the booking card. Content stays visible without JavaScript. */
+.booking-word { display: inline-block; }
+.booking-section.is-waiting .booking-intro .eyebrow,
+.booking-section.is-waiting .booking-word,
+.booking-section.is-waiting .booking-intro > p,
+.booking-section.is-waiting .booking-panel { opacity: 0; }
+.booking-section.is-visible .booking-intro .eyebrow { animation: booking-content-in .55s both; }
+.booking-section.is-visible .booking-word { animation: booking-content-in .55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(100ms + var(--word-index, 0) * 45ms); }
+.booking-section.is-visible .booking-intro > p { animation: booking-content-in .6s .4s cubic-bezier(.2,.7,.2,1) both; }
+.booking-section.is-visible .booking-panel { animation: booking-panel-in .8s .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes booking-panel-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .booking-section.is-waiting .booking-intro .eyebrow, .booking-section.is-waiting .booking-word,
+  .booking-section.is-waiting .booking-intro > p, .booking-section.is-waiting .booking-panel { opacity: 1; }
+  .booking-section *, .booking-section *::before, .booking-section *::after { animation: none !important; transition: none !important; }
+}
 .offers-page .offers-home-contact .contact-panel > div:first-child { max-width: 900px; margin-inline: auto; text-align: center; }
 @media (max-width: 850px) {
   .booking-panel { grid-template-columns: 1fr; }
-  .booking-intro { padding: 0; }
+  .booking-panel { align-items: start; }
+  .booking-details { padding: 0; }
   .booking-days button { height: 42px; }
 }
 @media (max-width: 480px) {

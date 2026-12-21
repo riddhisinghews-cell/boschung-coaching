@@ -1,6 +1,33 @@
 (() => {
   const root = document.querySelector("[data-booking]");
   if (!root) return;
+  const section = root.closest(".booking-section");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (section && "IntersectionObserver" in window && !reducedMotion.matches) {
+    const heading = section.querySelector(".booking-intro h2");
+    const words = heading.textContent.trim().split(/\s+/);
+    heading.replaceChildren();
+    words.forEach((word, index) => {
+      if (index) heading.append(document.createTextNode(" "));
+      const span = document.createElement("span");
+      span.className = "booking-word";
+      span.style.setProperty("--word-index", index);
+      span.textContent = word;
+      heading.append(span);
+    });
+    const reveal = () => {
+      section.classList.remove("is-waiting");
+      section.classList.add("is-visible");
+    };
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { reveal(); observer.disconnect(); }
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+    section.classList.add("is-waiting");
+    observer.observe(section);
+    reducedMotion.addEventListener("change", event => {
+      if (event.matches) { observer.disconnect(); reveal(); }
+    }, { once: true });
+  }
   const find = selector => root.querySelector(selector);
   const daysEl = find("[data-days]"), status = find("[data-status]"), slotsEl = find("[data-slots]");
   const form = find("[data-form]"), error = find("[data-error]"), result = find("[data-result]");
@@ -60,7 +87,7 @@
     selectedDay = ""; selectedTime = ""; form.hidden = true; slotsEl.hidden = true;
     result.hidden = true; error.hidden = true;
   }
-  async function loadMonth() {
+  async function loadMonth(direction = 0) {
     const id = ++requestId;
     clearSelection(); days = {}; status.textContent = "Verfügbarkeit wird geladen …"; retry.hidden = true;
     renderCalendar();
@@ -79,15 +106,21 @@
       days = data.days || {};
       status.textContent = Object.keys(days).length ? "Bitte wählen Sie einen verfügbaren Tag." : "Für diesen Monat sind keine Termine verfügbar.";
       renderCalendar();
+      if (direction && !reducedMotion.matches && daysEl.animate) {
+        daysEl.animate([
+          { opacity: 0, transform: "translateX(" + direction * 12 + "px)" },
+          { opacity: 1, transform: "translateX(0)" }
+        ], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+      }
     } catch {
       if (id !== requestId) return;
       status.textContent = "Die Verfügbarkeit konnte nicht geladen werden. Bitte versuchen Sie es erneut.";
       retry.hidden = false; renderCalendar();
     }
   }
-  prev.addEventListener("click", () => { if (!busy && month > current) { month--; loadMonth(); } });
-  next.addEventListener("click", () => { if (!busy && month < current + 11) { month++; loadMonth(); } });
-  retry.addEventListener("click", loadMonth);
+  prev.addEventListener("click", () => { if (!busy && month > current) { month--; loadMonth(-1); } });
+  next.addEventListener("click", () => { if (!busy && month < current + 11) { month++; loadMonth(1); } });
+  retry.addEventListener("click", () => loadMonth());
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (busy || !selectedTime || !configured) return;
