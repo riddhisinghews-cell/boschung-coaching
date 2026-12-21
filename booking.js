@@ -32,6 +32,7 @@
       button.setAttribute("aria-label", i + ". " + monthLabel(month) + (available ? ", verfügbar" : ", nicht verfügbar"));
       button.setAttribute("aria-pressed", String(key === selectedDay));
       if (available) button.addEventListener("click", () => {
+        if (busy) return;
         selectedDay = key; selectedTime = ""; form.hidden = true; result.hidden = true; error.hidden = true;
         renderCalendar(); renderSlots();
       });
@@ -46,6 +47,7 @@
       const button = document.createElement("button"); button.type = "button"; button.textContent = timeLabel(time);
       button.setAttribute("aria-pressed", String(time === selectedTime));
       button.addEventListener("click", () => {
+        if (busy) return;
         selectedTime = time; renderSlots(); result.hidden = true; error.hidden = true;
         find("[data-selected]").textContent = dateLabel(time) + ", " + timeLabel(time) + " Uhr · Europe/Zurich";
         form.hidden = false;
@@ -110,7 +112,8 @@
       if (!response.ok || !["confirmed", "pending"].includes(data.state)) {
         throw new Error(data.error || "Die Buchung konnte nicht bestätigt werden. Bitte kontaktieren Sie mich vor einem erneuten Versuch.");
       }
-      form.hidden = true; slotsEl.hidden = true; status.textContent = ""; result.hidden = false;
+      await loadMonth();
+      result.hidden = false;
       result.textContent = (data.state === "confirmed" ? "Ihr Termin wurde bestätigt: " : "Ihre Terminanfrage wurde übermittelt und wartet auf Bestätigung: ") +
         dateLabel(data.start) + ", " + timeLabel(data.start) + " Uhr (Europe/Zurich).";
       form.reset(); selectedTime = ""; result.focus();
