@@ -1,0 +1,80 @@
+/* Boschung Coaching typography scale. Breakpoints follow the four approved sizes. */
+:root {
+  --scale-h1: 96px;
+  --scale-h2: 64px;
+  --scale-h3: 48px;
+  --scale-h4: 26px;
+  --scale-body-large: 22px;
+  --scale-body: 18px;
+  --scale-button: 17px;
+  --scale-eyebrow: 14px;
+}
+@media (max-width: 1599px) {
+  :root {
+    --scale-h1: 76px;
+    --scale-h2: 56px;
+    --scale-h3: 42px;
+    --scale-h4: 24px;
+    --scale-body-large: 20px;
+    --scale-body: 18px;
+    --scale-button: 16px;
+    --scale-eyebrow: 13px;
+  }
+}
+@media (max-width: 1023px) {
+  :root {
+    --scale-h1: 60px;
+    --scale-h2: 44px;
+    --scale-h3: 36px;
+    --scale-h4: 22px;
+    --scale-body-large: 18px;
+    --scale-body: 16px;
+    --scale-button: 16px;
+    --scale-eyebrow: 12px;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --scale-h1: 44px;
+    --scale-h2: 36px;
+    --scale-h3: 30px;
+    --scale-h4: 21px;
+    --scale-body-large: 18px;
+    --scale-body: 16px;
+    --scale-button: 16px;
+    --scale-eyebrow: 12px;
+  }
+}
+html body main h1 { font-size: var(--scale-h1) !important; line-height: 1.12 !important; }
+html body main h2 { font-size: var(--scale-h2) !important; line-height: 1.15 !important; }
+html body main h3 { font-size: var(--scale-h3) !important; line-height: 1.2 !important; }
+html body main h4 { font-size: var(--scale-h4) !important; line-height: 1.25 !important; }
+html body main h1 > span,
+html body main h1 > em {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  white-space: normal !important;
+}
+html body main h1, html body main h2, html body main h3, html body main h4 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+html body main p { font-size: var(--scale-body) !important; line-height: 1.65 !important; }
+html body main .body-large,
+html body main .hero-intro p,
+html body main .offers-hero p,
+html body main .ab-intro p,
+html body main .extra-hero-copy p {
+  font-size: var(--scale-body-large) !important;
+}
+html body .btn,
+html body button.button,
+html body .button { font-size: var(--scale-button) !important; }
+html body .eyebrow,
+html body .bc-footer-group h3 {
+  font-size: var(--scale-eyebrow) !important;
+}
+html body .header .nav-links a:not(.btn) { font-size: var(--scale-body) !important; }
+
+/* Allow long German headings to wrap within their columns at every size. */
+html body main .method-title span { white-space: normal !important; }
