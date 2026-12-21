@@ -389,22 +389,26 @@ main > #ueber-mich.section{display:flex;flex-direction:column;gap:0}
 <section class="booking-section" id="erstgespraech-buchen" aria-labelledby="booking-title">
   <div class="wrap">
     <div class="booking-intro">
-        <span class="eyebrow"><i></i>Ihr erster Schritt</span>
-        <h2 id="booking-title">Buchen Sie Ihr kostenloses Erstgespräch</h2>
-        <p>Lernen wir uns kennen und finden gemeinsam heraus, wie ich Sie auf Ihrem persönlichen oder beruflichen Weg unterstützen kann.</p>
+        <span class="eyebrow"><i></i>Ihr Erstgespräch</span>
+        <h2 id="booking-title">Wählen Sie Ihren Wunschtermin</h2>
+        <p>Lernen wir uns in einem kostenlosen Erstgespräch kennen und finden gemeinsam heraus, wie ich Sie unterstützen kann.</p>
     </div>
     <div class="booking-panel">
       <div class="booking-details">
-        <h3>Gespräch im Überblick</h3>
+        <h3>Ihr Gespräch im Überblick</h3>
         <ul class="booking-facts">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 Minuten</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online-Gespräch</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Kostenlos &amp; unverbindlich</li>
         </ul>
+        <a class="btn booking-cta" href="kontakt.html" data-booking-cta>
+          <span data-cta-label>Erstgespräch vereinbaren</span>
+          <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+        </a>
         <p class="booking-proposal" data-booking-proposal>Designvorschau · Gesprächsangebot noch zur Bestätigung.</p>
       </div>
       <div class="booking-widget" data-booking>
-        <h3>Termin auswählen</h3>
+        <h3 id="booking-calendar-title" tabindex="-1">Termin auswählen</h3>
         <p class="booking-zone">Zeitzone: Europe/Zurich</p>
         <div class="booking-calendar" aria-label="Terminkalender">
           <div class="booking-month">

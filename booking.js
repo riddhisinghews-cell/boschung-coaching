@@ -33,6 +33,7 @@
   const form = find("[data-form]"), error = find("[data-error]"), result = find("[data-result]");
   const prev = find("[data-prev]"), next = find("[data-next]"), retry = find("[data-retry]");
   const submit = find("[data-submit]"), proposal = document.querySelector("[data-booking-proposal]");
+  const cta = section.querySelector("[data-booking-cta]");
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const today = ["year", "month", "day"].map(t => parts.find(p => p.type === t).value).join("-");
   const current = Number(today.slice(0, 4)) * 12 + Number(today.slice(5, 7)) - 1;
@@ -97,10 +98,13 @@
       if (id !== requestId) return;
       if (!response.ok) throw new Error("availability");
       configured = data.configured === true;
+      if (cta) {
+        cta.href = configured ? "#booking-calendar-title" : "kontakt.html";
+        cta.querySelector("[data-cta-label]").textContent = configured ? "Termin auswählen" : "Erstgespräch vereinbaren";
+      }
       if (!configured) {
         status.textContent = "Die Online-Buchung ist noch nicht freigeschaltet. Bitte vereinbaren Sie Ihren Termin über die Kontaktseite.";
-        const link = document.createElement("a"); link.href = "kontakt.html"; link.textContent = " Kontakt öffnen";
-        status.append(link); renderCalendar(); return;
+        renderCalendar(); return;
       }
       if (proposal) proposal.hidden = true;
       days = data.days || {};
