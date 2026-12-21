@@ -1,0 +1,53 @@
+/* Method page */
+.method-main .eyebrow { margin-bottom: 14px; }
+.method-hero { background: var(--soft); padding: clamp(28px, 3.5vw, 54px) 0; }
+.method-hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); align-items: center; gap: clamp(28px, 5vw, 76px); }
+.method-hero-copy h1 { line-height: 1.04; margin: 4px 0 18px; max-width: 20ch; }
+.method-hero-copy p, .method-section-head p, .method-stance-copy p, .method-invite-banner p { line-height: 1.6; }
+.method-hero-copy p { max-width: 49ch; }
+.method-text-link { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 800; border-bottom: 1px solid #9da500; padding: 4px 0; margin-top: 18px; }
+.method-text-link span, .method-invite-link span { transition: transform .25s ease; }
+.method-text-link:hover span, .method-invite-link:hover span { transform: translate(3px, -3px); }
+.method-hero-photo { position: relative; isolation: isolate; margin: 0; padding: 0 10px 10px 0; }
+.method-hero-photo::before { content: ""; position: absolute; z-index: -1; inset: 10px 0 0 10px; background: var(--brand); border-radius: 22px; }
+.method-hero-photo img { display: block; width: 100%; height: clamp(245px, 24vw, 360px); object-fit: cover; object-position: center 32%; border-radius: 22px; transition: filter .35s ease; }
+.method-hero-photo:hover img { filter: brightness(1.05); }
+.method-process { padding: clamp(38px, 4.5vw, 72px) 0; scroll-margin-top: 90px; }
+.method-section-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .65fr); align-items: end; gap: 24px; margin-bottom: clamp(22px, 2.5vw, 38px); }
+.method-section-head h2, .method-stance h2, .method-invite-banner h2 { line-height: 1.1; }
+.method-section-head p { max-width: 37ch; justify-self: end; }
+.method-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 22px); }
+.method-step { border: 1px solid var(--line); background: #f6f6f1; border-radius: 20px; padding: clamp(20px, 2.2vw, 32px); min-width: 0; }
+.method-step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; color: var(--charcoal); font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+.method-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: var(--ink); }
+.method-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.method-step h3 { margin-bottom: 8px; }
+.method-step p { line-height: 1.55; }
+.method-stance { padding: 0 0 clamp(36px, 4.5vw, 72px); }
+.method-stance-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 3.5vw, 52px); }
+.method-stance-copy { border-left: 2px solid var(--brand); padding-left: clamp(18px, 2.5vw, 38px); }
+.method-invitation { padding-bottom: clamp(36px, 4.5vw, 72px); }
+.method-invite-banner { background: linear-gradient(90deg, rgba(25,30,26,.88), rgba(25,30,26,.62) 55%, rgba(25,30,26,.22)), url('alpine-invitation.jpg') center / cover; color: white; border-radius: 28px; padding: clamp(28px, 4vw, 62px); overflow: hidden; }
+.method-invite-banner .eyebrow, .method-invite-banner p { color: #fff; }
+.method-invite-banner h2 { max-width: 20ch; }
+.method-invite-banner p { margin-top: 12px; }
+.method-invite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+.method-invite-link { color: white; display: inline-flex; gap: 8px; font-size: 14px; font-weight: 700; align-items: center; }
+.method-main .reveal.is-visible { opacity: 1; transform: none; }
+@media (max-width: 800px) {
+  .method-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 22px; }
+  .method-steps { gap: 10px; }
+  .method-step { padding: 18px; }
+}
+@media (max-width: 650px) {
+  .method-hero-grid, .method-section-head, .method-steps, .method-stance-panel { grid-template-columns: 1fr; }
+  .method-hero-photo img { height: clamp(190px, 54vw, 300px); }
+  .method-section-head p { justify-self: start; }
+  .method-step-top { margin-bottom: 12px; }
+  .method-stance-copy { padding-left: 16px; }
+  .method-invite-banner { border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .method-main *, .method-main *::before, .method-main *::after { animation: none !important; transition: none !important; }
+  .method-main .reveal { opacity: 1 !important; transform: none !important; }
+}

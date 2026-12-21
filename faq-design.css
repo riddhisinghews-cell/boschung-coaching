@@ -38,6 +38,9 @@ body.inner-page main.faq-page h1{
 .faq-row summary:focus-visible{outline:2px solid #788100;outline-offset:3px}
 .faq-page-contact{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:36px}
 .faq-page-contact p{margin:0}
+.faq-page .contact { padding: 0 0 clamp(36px, 4.5vw, 72px); }
+.faq-page .contact-panel .eyebrow { margin-bottom: 18px; }
+.faq-page .contact-panel .btn { vertical-align: middle; }
 @media(max-width:700px){
  .faq-row{display:block}
  .faq-row summary{display:flex;justify-content:space-between;gap:16px;min-height:66px;padding:16px 0}
