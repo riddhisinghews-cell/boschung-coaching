@@ -36,6 +36,10 @@ html body main .booking-intro h2 {
   padding: clamp(24px, 3.5vw, 50px);
   background: var(--tint, #edf0c9);
   border-radius: 20px;
+  align-self: start;
+  min-height: 460px;
+  position: sticky;
+  top: 100px;
 }
 html body main .booking-details h3 { font-size: clamp(23px, 2.4vw, 32px) !important; margin: 0 !important; }
 .booking-facts { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 12px; text-align: left; }
@@ -52,7 +56,8 @@ html body main .booking-widget h3 { font-size: 24px !important; line-height: 1.2
 .booking-month button, .booking-days button, .booking-slots button, .booking-retry {
   font: inherit; color: var(--charcoal, #303230); cursor: pointer; border: 1px solid var(--line, #d9d9d0); background: #fff;
 }
-.booking-month button { width: 38px; height: 38px; border-radius: 50%; font-size: 24px; line-height: 1; }
+.booking-month button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.booking-month button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .booking-week, .booking-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
 .booking-week { font-size: 12px; color: var(--ink, #555952); margin-bottom: 6px; }
 .booking-days button { min-width: 0; height: clamp(30px, 3.1vw, 44px); border-radius: 9px; font-size: 14px; }
@@ -73,6 +78,7 @@ html body main .booking-widget h3 { font-size: 24px !important; line-height: 1.2
   width: 100%; min-width: 0; padding: 10px; border: 1px solid #a7a99d; border-radius: 8px; background: white; color: #303230; font: inherit;
 }
 .booking-form .booking-consent { display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; }
+.booking-form [data-submit]:disabled { opacity: .55; cursor: not-allowed; }
 .booking-consent input { flex: 0 0 auto; width: 17px; height: 17px; accent-color: #778000; }
 .booking-error { color: #a32b20; }
 .booking-result { padding: 14px; border: 1px solid var(--line, #d9d9d0); border-radius: 12px; margin-top: 16px; }
@@ -107,7 +113,7 @@ html body main .booking-widget h3 { font-size: 24px !important; line-height: 1.2
 @media (max-width: 850px) {
   .booking-panel { grid-template-columns: 1fr; }
   .booking-panel { align-items: start; }
-  .booking-details { padding: 24px; }
+  .booking-details { padding: 24px; min-height: 0; position: static; }
   .booking-days button { height: 42px; }
 }
 @media (max-width: 480px) {

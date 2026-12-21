@@ -45,8 +45,8 @@
   const timeLabel = date => new Intl.DateTimeFormat("de-CH", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Zurich" }).format(new Date(date));
   function renderCalendar() {
     find("[data-month]").textContent = monthLabel(month);
-    prev.disabled = month <= current || !configured;
-    next.disabled = month >= current + 11 || !configured;
+    prev.disabled = busy || month <= current - 12;
+    next.disabled = busy || month >= current + 11;
     daysEl.replaceChildren();
     const first = monthDate(month), offset = (first.getUTCDay() + 6) % 7;
     const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
@@ -61,7 +61,8 @@
       button.setAttribute("aria-pressed", String(key === selectedDay));
       if (available) button.addEventListener("click", () => {
         if (busy) return;
-        selectedDay = key; selectedTime = ""; form.hidden = true; result.hidden = true; error.hidden = true;
+        selectedDay = key; selectedTime = ""; result.hidden = true; error.hidden = true;
+        syncForm();
         renderCalendar(); renderSlots();
       });
       daysEl.append(button);
@@ -78,22 +79,35 @@
         if (busy) return;
         selectedTime = time; renderSlots(); result.hidden = true; error.hidden = true;
         find("[data-selected]").textContent = dateLabel(time) + ", " + timeLabel(time) + " Uhr · Europe/Zurich";
-        form.hidden = false;
+        syncForm();
         form.querySelector("input").focus();
       });
       slotsEl.append(button);
     }
   }
+  function syncForm() {
+    submit.disabled = busy || !configured || !selectedTime;
+    find("[data-selected]").textContent = selectedTime
+      ? dateLabel(selectedTime) + ", " + timeLabel(selectedTime) + " Uhr · Europe/Zurich"
+      : "Bitte wählen Sie einen verfügbaren Termin, um zu buchen.";
+  }
   function clearSelection() {
-    selectedDay = ""; selectedTime = ""; form.hidden = true; slotsEl.hidden = true;
+    selectedDay = ""; selectedTime = ""; slotsEl.hidden = true;
     result.hidden = true; error.hidden = true;
+    syncForm();
   }
   async function loadMonth(direction = 0) {
     const id = ++requestId;
     clearSelection(); days = {}; status.textContent = "Verfügbarkeit wird geladen …"; retry.hidden = true;
     renderCalendar();
+    if (direction && !reducedMotion.matches && daysEl.animate) {
+      daysEl.animate([
+        { opacity: 0, transform: "translateX(" + direction * 12 + "px)" },
+        { opacity: 1, transform: "translateX(0)" }
+      ], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+    }
     try {
-      const response = await fetch("/api/availability?month=" + monthKey(month), { cache: "no-store" });
+      const response = await fetch("/api/availability?month=" + monthKey(Math.max(month, current)), { cache: "no-store" });
       const data = await response.json();
       if (id !== requestId) return;
       if (!response.ok) throw new Error("availability");
@@ -102,27 +116,26 @@
         cta.href = configured ? "#booking-calendar-title" : "kontakt.html";
         cta.querySelector("[data-cta-label]").textContent = configured ? "Termin auswählen" : "Erstgespräch vereinbaren";
       }
+      if (month < current) {
+        status.textContent = "Vergangene Monate enthalten keine buchbaren Termine.";
+        renderCalendar(); syncForm(); return;
+      }
       if (!configured) {
         status.textContent = "Die Online-Buchung ist noch nicht freigeschaltet. Bitte vereinbaren Sie Ihren Termin über die Kontaktseite.";
-        renderCalendar(); return;
+        renderCalendar(); syncForm(); return;
       }
       if (proposal) proposal.hidden = true;
       days = data.days || {};
       status.textContent = Object.keys(days).length ? "Bitte wählen Sie einen verfügbaren Tag." : "Für diesen Monat sind keine Termine verfügbar.";
       renderCalendar();
-      if (direction && !reducedMotion.matches && daysEl.animate) {
-        daysEl.animate([
-          { opacity: 0, transform: "translateX(" + direction * 12 + "px)" },
-          { opacity: 1, transform: "translateX(0)" }
-        ], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
-      }
+      syncForm();
     } catch {
       if (id !== requestId) return;
       status.textContent = "Die Verfügbarkeit konnte nicht geladen werden. Bitte versuchen Sie es erneut.";
       retry.hidden = false; renderCalendar();
     }
   }
-  prev.addEventListener("click", () => { if (!busy && month > current) { month--; loadMonth(-1); } });
+  prev.addEventListener("click", () => { if (!busy && month > current - 12) { month--; loadMonth(-1); } });
   next.addEventListener("click", () => { if (!busy && month < current + 11) { month++; loadMonth(1); } });
   retry.addEventListener("click", () => loadMonth());
   form.addEventListener("submit", async event => {
@@ -159,7 +172,7 @@
         "Die Buchung konnte nicht verlässlich abgeschlossen werden. Bitte kontaktieren Sie mich vor einem erneuten Versuch." : err.message;
       error.hidden = false;
     } finally {
-      busy = false; submit.disabled = false; submit.firstChild.textContent = "Termin buchen ";
+      busy = false; submit.firstChild.textContent = "Termin buchen "; syncForm(); renderCalendar();
     }
   });
   loadMonth();
