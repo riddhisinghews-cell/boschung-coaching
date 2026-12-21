@@ -1,0 +1,126 @@
+(() => {
+  const root = document.querySelector("[data-booking]");
+  if (!root) return;
+  const find = selector => root.querySelector(selector);
+  const daysEl = find("[data-days]"), status = find("[data-status]"), slotsEl = find("[data-slots]");
+  const form = find("[data-form]"), error = find("[data-error]"), result = find("[data-result]");
+  const prev = find("[data-prev]"), next = find("[data-next]"), retry = find("[data-retry]");
+  const submit = find("[data-submit]"), proposal = document.querySelector("[data-booking-proposal]");
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const today = ["year", "month", "day"].map(t => parts.find(p => p.type === t).value).join("-");
+  const current = Number(today.slice(0, 4)) * 12 + Number(today.slice(5, 7)) - 1;
+  let month = current, days = {}, selectedDay = "", selectedTime = "", requestId = 0, configured = false, busy = false;
+  const monthKey = n => String(Math.floor(n / 12)).padStart(4, "0") + "-" + String(n % 12 + 1).padStart(2, "0");
+  const monthDate = n => new Date(Date.UTC(Math.floor(n / 12), n % 12, 1));
+  const monthLabel = n => new Intl.DateTimeFormat("de-CH", { month: "long", year: "numeric", timeZone: "UTC" }).format(monthDate(n));
+  const dateLabel = date => new Intl.DateTimeFormat("de-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" }).format(new Date(date));
+  const timeLabel = date => new Intl.DateTimeFormat("de-CH", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Zurich" }).format(new Date(date));
+  function renderCalendar() {
+    find("[data-month]").textContent = monthLabel(month);
+    prev.disabled = month <= current || !configured;
+    next.disabled = month >= current + 11 || !configured;
+    daysEl.replaceChildren();
+    const first = monthDate(month), offset = (first.getUTCDay() + 6) % 7;
+    const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    for (let i = 0; i < offset; i++) daysEl.append(document.createElement("span"));
+    for (let i = 1; i <= count; i++) {
+      const key = monthKey(month) + "-" + String(i).padStart(2, "0");
+      const button = document.createElement("button");
+      button.type = "button"; button.textContent = i;
+      const available = Boolean(days[key] && days[key].length && key >= today);
+      button.disabled = !available;
+      button.setAttribute("aria-label", i + ". " + monthLabel(month) + (available ? ", verfügbar" : ", nicht verfügbar"));
+      button.setAttribute("aria-pressed", String(key === selectedDay));
+      if (available) button.addEventListener("click", () => {
+        selectedDay = key; selectedTime = ""; form.hidden = true; result.hidden = true; error.hidden = true;
+        renderCalendar(); renderSlots();
+      });
+      daysEl.append(button);
+    }
+  }
+  function renderSlots() {
+    slotsEl.replaceChildren(); slotsEl.hidden = !selectedDay;
+    if (!selectedDay) return;
+    const label = document.createElement("p"); label.textContent = "Verfügbare Uhrzeiten"; slotsEl.append(label);
+    for (const time of days[selectedDay] || []) {
+      const button = document.createElement("button"); button.type = "button"; button.textContent = timeLabel(time);
+      button.setAttribute("aria-pressed", String(time === selectedTime));
+      button.addEventListener("click", () => {
+        selectedTime = time; renderSlots(); result.hidden = true; error.hidden = true;
+        find("[data-selected]").textContent = dateLabel(time) + ", " + timeLabel(time) + " Uhr · Europe/Zurich";
+        form.hidden = false;
+        form.querySelector("input").focus();
+      });
+      slotsEl.append(button);
+    }
+  }
+  function clearSelection() {
+    selectedDay = ""; selectedTime = ""; form.hidden = true; slotsEl.hidden = true;
+    result.hidden = true; error.hidden = true;
+  }
+  async function loadMonth() {
+    const id = ++requestId;
+    clearSelection(); days = {}; status.textContent = "Verfügbarkeit wird geladen …"; retry.hidden = true;
+    renderCalendar();
+    try {
+      const response = await fetch("/api/availability?month=" + monthKey(month), { cache: "no-store" });
+      const data = await response.json();
+      if (id !== requestId) return;
+      if (!response.ok) throw new Error("availability");
+      configured = data.configured === true;
+      if (!configured) {
+        status.textContent = "Die Online-Buchung ist noch nicht freigeschaltet. Bitte vereinbaren Sie Ihren Termin über die Kontaktseite.";
+        const link = document.createElement("a"); link.href = "kontakt.html"; link.textContent = " Kontakt öffnen";
+        status.append(link); renderCalendar(); return;
+      }
+      if (proposal) proposal.hidden = true;
+      days = data.days || {};
+      status.textContent = Object.keys(days).length ? "Bitte wählen Sie einen verfügbaren Tag." : "Für diesen Monat sind keine Termine verfügbar.";
+      renderCalendar();
+    } catch {
+      if (id !== requestId) return;
+      status.textContent = "Die Verfügbarkeit konnte nicht geladen werden. Bitte versuchen Sie es erneut.";
+      retry.hidden = false; renderCalendar();
+    }
+  }
+  prev.addEventListener("click", () => { if (!busy && month > current) { month--; loadMonth(); } });
+  next.addEventListener("click", () => { if (!busy && month < current + 11) { month++; loadMonth(); } });
+  retry.addEventListener("click", loadMonth);
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (busy || !selectedTime || !configured) return;
+    error.hidden = true;
+    const fields = new FormData(form);
+    const invalid = [...form.querySelectorAll("input, textarea")].find(el =>
+      !el.checkValidity() || (el.required && el.type !== "checkbox" && !el.value.trim()));
+    if (invalid) {
+      error.textContent = "Bitte füllen Sie alle Pflichtfelder korrekt aus und bestätigen Sie die Datenschutzeinwilligung.";
+      error.hidden = false; invalid.focus(); return;
+    }
+    const body = Object.fromEntries(fields.entries()); body.consent = fields.has("consent"); body.start = selectedTime;
+    busy = true; submit.disabled = true; submit.firstChild.textContent = "Wird gebucht … ";
+    try {
+      const response = await fetch("/api/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await response.json();
+      if (response.status === 409) {
+        await loadMonth();
+        status.textContent = "Dieser Termin ist nicht mehr verfügbar. Bitte wählen Sie einen anderen.";
+        return;
+      }
+      if (!response.ok || !["confirmed", "pending"].includes(data.state)) {
+        throw new Error(data.error || "Die Buchung konnte nicht bestätigt werden. Bitte kontaktieren Sie mich vor einem erneuten Versuch.");
+      }
+      form.hidden = true; slotsEl.hidden = true; status.textContent = ""; result.hidden = false;
+      result.textContent = (data.state === "confirmed" ? "Ihr Termin wurde bestätigt: " : "Ihre Terminanfrage wurde übermittelt und wartet auf Bestätigung: ") +
+        dateLabel(data.start) + ", " + timeLabel(data.start) + " Uhr (Europe/Zurich).";
+      form.reset(); selectedTime = ""; result.focus();
+    } catch (err) {
+      error.textContent = err.message === "Failed to fetch" ?
+        "Die Buchung konnte nicht verlässlich abgeschlossen werden. Bitte kontaktieren Sie mich vor einem erneuten Versuch." : err.message;
+      error.hidden = false;
+    } finally {
+      busy = false; submit.disabled = false; submit.firstChild.textContent = "Termin buchen ";
+    }
+  });
+  loadMonth();
+})();

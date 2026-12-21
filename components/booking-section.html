@@ -1,0 +1,49 @@
+<section class="booking-section" id="erstgespraech-buchen" aria-labelledby="booking-title">
+  <div class="wrap">
+    <div class="booking-panel">
+      <div class="booking-intro">
+        <span class="eyebrow"><i></i>Ihr erster Schritt</span>
+        <h2 id="booking-title">Buchen Sie Ihr kostenloses Erstgespräch</h2>
+        <p>Lernen wir uns kennen und finden gemeinsam heraus, wie ich Sie auf Ihrem persönlichen oder beruflichen Weg unterstützen kann.</p>
+        <ul class="booking-facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 Minuten</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online-Gespräch</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Kostenlos &amp; unverbindlich</li>
+        </ul>
+        <p class="booking-proposal" data-booking-proposal>Designvorschau · Gesprächsangebot noch zur Bestätigung.</p>
+      </div>
+      <div class="booking-widget" data-booking>
+        <h3>Termin auswählen</h3>
+        <p class="booking-zone">Zeitzone: Europe/Zurich</p>
+        <div class="booking-calendar" aria-label="Terminkalender">
+          <div class="booking-month">
+            <button type="button" data-prev aria-label="Vorheriger Monat">‹</button>
+            <strong data-month aria-live="polite"></strong>
+            <button type="button" data-next aria-label="Nächster Monat">›</button>
+          </div>
+          <div class="booking-week" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+          <div class="booking-days" data-days></div>
+        </div>
+        <p class="booking-status" data-status role="status" aria-live="polite">Verfügbarkeit wird geladen …</p>
+        <button type="button" class="booking-retry" data-retry hidden>Erneut versuchen</button>
+        <div class="booking-slots" data-slots hidden></div>
+        <form class="booking-form" data-form hidden novalidate>
+          <h4>Ihre Angaben</h4>
+          <p data-selected></p>
+          <div class="booking-fields">
+            <label>Vorname<input name="firstName" autocomplete="given-name" required maxlength="80"></label>
+            <label>Nachname<input name="lastName" autocomplete="family-name" required maxlength="80"></label>
+            <label>E-Mail-Adresse<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label>Telefonnummer (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+          </div>
+          <label>Ihre Nachricht (optional)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+          <label class="booking-consent"><input name="consent" type="checkbox" required><span>Ich habe die <a href="https://www.boschungcoaching.ch/datenschutzerklaerung/" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Terminbuchung zu.</span></label>
+          <p class="booking-error" data-error role="alert" hidden></p>
+          <button class="btn" type="submit" data-submit>Termin buchen <span class="btn-icon" aria-hidden="true">↗</span></button>
+        </form>
+        <div class="booking-result" data-result role="status" tabindex="-1" hidden></div>
+        <noscript>Bitte aktivieren Sie JavaScript oder <a href="kontakt.html">kontaktieren Sie mich direkt</a>.</noscript>
+      </div>
+    </div>
+  </div>
+</section>
