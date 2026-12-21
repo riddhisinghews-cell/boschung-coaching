@@ -34,15 +34,34 @@
   const prev = find("[data-prev]"), next = find("[data-next]"), retry = find("[data-retry]");
   const submit = find("[data-submit]"), submitLabel = find("[data-submit-label]");
   const proposal = find("[data-booking-proposal]"), emailReady = find("[data-email-ready]");
+  const timePanel = find("[data-time-panel]"), demoNote = find("[data-demo-note]");
+  const clearTime = find("[data-clear-time]"), demoBookingNote = find("[data-demo-booking-note]");
+  const formatButtons = [...root.querySelectorAll("[data-format]")];
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const today = ["year", "month", "day"].map(t => parts.find(p => p.type === t).value).join("-");
   const current = Number(today.slice(0, 4)) * 12 + Number(today.slice(5, 7)) - 1;
-  let month = current, days = {}, selectedDay = "", selectedTime = "", requestId = 0, configured = false, busy = false;
+  let month = current, days = {}, selectedDay = "", selectedTime = "", requestId = 0, configured = false, busy = false, demo = false, hourFormat = 24;
   const monthKey = n => String(Math.floor(n / 12)).padStart(4, "0") + "-" + String(n % 12 + 1).padStart(2, "0");
   const monthDate = n => new Date(Date.UTC(Math.floor(n / 12), n % 12, 1));
   const monthLabel = n => new Intl.DateTimeFormat("de-CH", { month: "long", year: "numeric", timeZone: "UTC" }).format(monthDate(n));
   const dateLabel = date => new Intl.DateTimeFormat("de-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" }).format(new Date(date));
-  const timeLabel = date => new Intl.DateTimeFormat("de-CH", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Zurich" }).format(new Date(date));
+  const timeLabel = date => new Intl.DateTimeFormat(hourFormat === 12 ? "en-US" : "de-CH", {
+    hour: "2-digit", minute: "2-digit", hourCycle: hourFormat === 12 ? "h12" : "h23", timeZone: "Europe/Zurich"
+  }).format(new Date(date));
+  const timeDisplay = date => timeLabel(date) + (hourFormat === 24 ? " Uhr" : "");
+  const previewHost = location.hostname === "booking-motion.boschung-coaching.pages.dev" ||
+    (["localhost", "127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).get("booking-demo") === "1");
+  function sampleDays(key) {
+    const result = {};
+    const first = new Date(key + "-01T12:00:00Z");
+    const end = new Date(Date.parse(today + "T12:00:00Z") + 45 * 86400000);
+    for (let date = first; date.getUTCMonth() === first.getUTCMonth(); date = new Date(date.getTime() + 86400000)) {
+      const day = date.toISOString().slice(0, 10);
+      if (day <= today || date > end || [0, 6].includes(date.getUTCDay())) continue;
+      result[day] = ["08:00", "09:30", "12:00", "14:00"].map(time => day + "T" + time + ":00Z");
+    }
+    return result;
+  }
   function renderCalendar() {
     find("[data-month]").textContent = monthLabel(month);
     prev.disabled = busy || month <= current - 12;
@@ -55,38 +74,47 @@
       const key = monthKey(month) + "-" + String(i).padStart(2, "0");
       const button = document.createElement("button");
       button.type = "button"; button.textContent = i;
+      button.dataset.date = key;
       const available = Boolean(days[key] && days[key].length && key >= today);
       button.disabled = !available;
-      button.setAttribute("aria-label", i + ". " + monthLabel(month) + (available ? ", verfügbar" : ", nicht verfügbar"));
+      button.setAttribute("aria-label", i + ". " + monthLabel(month) + (available ? (demo ? ", Beispieltermine" : ", verfügbar") : ", nicht verfügbar"));
       button.setAttribute("aria-pressed", String(key === selectedDay));
+      button.setAttribute("aria-expanded", String(key === selectedDay));
       if (available) button.addEventListener("click", () => {
         if (busy) return;
         selectedDay = key; selectedTime = ""; result.hidden = true; error.hidden = true;
         syncForm();
         renderCalendar(); renderSlots();
+        daysEl.querySelector('[data-date="' + key + '"]')?.focus({ preventScroll: true });
       });
       daysEl.append(button);
     }
   }
   function renderSlots() {
-    slotsEl.replaceChildren(); slotsEl.hidden = !selectedDay;
+    slotsEl.replaceChildren(); timePanel.hidden = !selectedDay;
+    find("[data-time-selection]").textContent = selectedTime
+      ? (demo ? "Beispielauswahl: " : "Ausgewählt: ") + dateLabel(selectedTime) + ", " + timeDisplay(selectedTime)
+      : "";
+    clearTime.hidden = !selectedTime;
     if (!selectedDay) return;
-    const label = document.createElement("p"); label.textContent = "Verfügbare Uhrzeiten"; slotsEl.append(label);
-    for (const time of days[selectedDay] || []) {
+    for (const [index, time] of (days[selectedDay] || []).entries()) {
       const button = document.createElement("button"); button.type = "button"; button.textContent = timeLabel(time);
+      button.style.setProperty("--slot-index", Math.min(index, 5));
       button.setAttribute("aria-pressed", String(time === selectedTime));
       button.addEventListener("click", () => {
         if (busy) return;
         selectedTime = time; renderSlots(); result.hidden = true; error.hidden = true;
         syncForm();
-        form.querySelector("input").focus();
+        if (configured) form.elements.firstName.focus();
+        else slotsEl.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
       });
       slotsEl.append(button);
     }
   }
   function syncForm() {
-    submit.disabled = busy;
-    const bookingSelected = Boolean(selectedTime);
+    const bookingSelected = Boolean(selectedTime && (configured || demo));
+    submit.disabled = busy || (demo && bookingSelected && !configured);
+    demoBookingNote.hidden = !(demo && bookingSelected && !configured);
     const enquiryName = find("[data-enquiry-name]"), bookingNames = find("[data-booking-names]"), bookingPhone = find("[data-booking-phone]");
     enquiryName.hidden = bookingSelected;
     form.elements.enquiryName.disabled = bookingSelected;
@@ -95,16 +123,16 @@
     form.elements.firstName.disabled = !bookingSelected;
     form.elements.lastName.disabled = !bookingSelected;
     form.elements.phone.disabled = !bookingSelected;
-    find("[data-form-title]").textContent = selectedTime ? "Ihre Angaben" : "Kein passender Termin?";
-    find("[data-selected]").textContent = selectedTime
-      ? dateLabel(selectedTime) + ", " + timeLabel(selectedTime) + " Uhr · Europe/Zurich"
+    find("[data-form-title]").textContent = bookingSelected ? "Ihre Angaben" : "Kein passender Termin?";
+    find("[data-selected]").textContent = bookingSelected
+      ? (demo ? "Beispielauswahl: " : "") + dateLabel(selectedTime) + ", " + timeDisplay(selectedTime) + " · Europe/Zurich"
       : "Hinterlassen Sie mir eine Nachricht. Gemeinsam finden wir einen passenden Zeitpunkt.";
-    form.elements.message.required = !selectedTime;
-    submitLabel.textContent = selectedTime ? "Termin buchen" : "E-Mail vorbereiten";
+    form.elements.message.required = !bookingSelected;
+    submitLabel.textContent = bookingSelected ? "Termin buchen" : "E-Mail vorbereiten";
     emailReady.hidden = true;
   }
   function clearSelection() {
-    selectedDay = ""; selectedTime = ""; slotsEl.hidden = true;
+    selectedDay = ""; selectedTime = ""; timePanel.hidden = true;
     result.hidden = true; error.hidden = true;
     syncForm();
   }
@@ -124,12 +152,16 @@
       if (id !== requestId) return;
       if (!response.ok) throw new Error("availability");
       configured = data.configured === true;
+      demo = !configured && previewHost;
+      if (demoNote) demoNote.hidden = !demo;
       if (month < current) {
         status.textContent = "Vergangene Monate enthalten keine buchbaren Termine.";
         renderCalendar(); syncForm(); return;
       }
       if (!configured) {
-        status.textContent = "Die Online-Buchung ist noch nicht freigeschaltet. Sie können mir eine E-Mail-Anfrage vorbereiten.";
+        days = demo ? sampleDays(monthKey(month)) : {};
+        status.textContent = demo ? "Wählen Sie einen Beispieltag, um die Uhrzeiten anzusehen."
+          : "Die Online-Buchung ist noch nicht freigeschaltet. Sie können mir eine E-Mail-Anfrage vorbereiten.";
         renderCalendar(); syncForm(); return;
       }
       if (proposal) proposal.hidden = true;
@@ -146,10 +178,20 @@
   prev.addEventListener("click", () => { if (!busy && month > current - 12) { month--; loadMonth(-1); } });
   next.addEventListener("click", () => { if (!busy && month < current + 11) { month++; loadMonth(1); } });
   retry.addEventListener("click", () => loadMonth());
+  clearTime.addEventListener("click", () => {
+    if (busy) return;
+    selectedTime = ""; renderSlots(); syncForm();
+    slotsEl.querySelector("button")?.focus({ preventScroll: true });
+  });
+  formatButtons.forEach(button => button.addEventListener("click", () => {
+    hourFormat = Number(button.dataset.format);
+    formatButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    renderSlots(); syncForm();
+  }));
   form.addEventListener("input", () => { emailReady.hidden = true; });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || (demo && selectedTime && !configured)) return;
     error.hidden = true;
     const fields = new FormData(form);
     const invalid = [...form.querySelectorAll("input, textarea")].find(el => !el.disabled && (
@@ -185,7 +227,7 @@
       await loadMonth();
       result.hidden = false;
       result.textContent = (data.state === "confirmed" ? "Ihr Termin wurde bestätigt: " : "Ihre Terminanfrage wurde übermittelt und wartet auf Bestätigung: ") +
-        dateLabel(data.start) + ", " + timeLabel(data.start) + " Uhr (Europe/Zurich).";
+        dateLabel(data.start) + ", " + timeDisplay(data.start) + " (Europe/Zurich).";
       form.reset(); selectedTime = ""; result.focus();
     } catch (err) {
       error.textContent = err.message === "Failed to fetch" ?

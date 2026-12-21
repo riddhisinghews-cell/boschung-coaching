@@ -9,6 +9,7 @@
       <div class="booking-widget">
         <h3 id="booking-calendar-title" tabindex="-1">Termin auswählen</h3>
         <p class="booking-zone">Zeitzone: Europe/Zurich</p>
+        <p class="booking-demo-note" data-demo-note hidden>Designvorschau · Beispieltermine, keine Buchung möglich.</p>
         <div class="booking-calendar" aria-label="Terminkalender">
           <div class="booking-month">
             <button type="button" data-prev aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -18,6 +19,18 @@
           <div class="booking-week" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
           <div class="booking-days" data-days></div>
         </div>
+        <div class="booking-time-panel" data-time-panel hidden>
+          <div class="booking-time-header">
+            <h4>Uhrzeit auswählen</h4>
+            <div class="booking-time-format" role="group" aria-label="Zeitformat">
+              <button type="button" data-format="12" aria-pressed="false">12 h</button>
+              <button type="button" data-format="24" aria-pressed="true">24 h</button>
+            </div>
+          </div>
+          <div class="booking-slots" data-slots></div>
+          <p class="booking-time-selection" data-time-selection role="status" aria-live="polite"></p>
+          <button type="button" class="booking-clear-time" data-clear-time hidden>Auswahl aufheben</button>
+        </div>
         <ul class="booking-summary" aria-label="Gesprächsdetails">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 Minuten</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online-Gespräch</li>
@@ -25,7 +38,6 @@
         </ul>
         <p class="booking-status" data-status role="status" aria-live="polite">Verfügbarkeit wird geladen …</p>
         <button type="button" class="booking-retry" data-retry hidden>Erneut versuchen</button>
-        <div class="booking-slots" data-slots hidden></div>
         <p class="booking-proposal" data-booking-proposal>Designvorschau · Gesprächsangebot noch zur Bestätigung.</p>
       </div>
       <div class="booking-details">
@@ -46,6 +58,7 @@
           <label class="booking-consent"><input name="consent" type="checkbox" required><span>Ich habe die <a href="https://www.boschungcoaching.ch/datenschutzerklaerung/" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
           <p class="booking-error" data-error role="alert" hidden></p>
           <button class="btn" type="submit" data-submit disabled><span data-submit-label>E-Mail vorbereiten</span><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+          <p class="booking-preview-warning" data-demo-booking-note hidden>Diese Beispielbuchung kann nicht abgeschickt werden.</p>
           <p class="booking-email-ready" data-email-ready hidden role="status">Ihre Nachricht ist vorbereitet. <a data-email-link href="mailto:welcome@boschungcoaching.ch">E-Mail-Programm öffnen</a></p>
         </form>
         <div class="booking-result" data-result role="status" tabindex="-1" hidden></div>

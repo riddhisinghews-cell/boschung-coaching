@@ -30,4 +30,8 @@ created. The enquiry form prepares a message for the visitor's email
 application addressed to welcome@boschungcoaching.ch. The visitor must send it
 from that application. No message is sent by the website itself.
 
+The booking-motion review hostname additionally shows clearly labelled sample
+dates and times for design review. Sample selections cannot be submitted.
+The production hostname never generates sample availability.
+
 Run server tests with `node --experimental-default-type=module --test tests/booking.test.mjs`.
