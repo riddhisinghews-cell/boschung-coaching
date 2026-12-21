@@ -69,3 +69,11 @@ body.inner-page main.faq-page .faq-page-heading h1{
  color:var(--ink)
 }
 .faq-page-heading p{font-size:16px!important;line-height:1.6}
+
+/* A soft brand background for the FAQ banner. */
+.faq-page-banner{
+ background:var(--tint);
+ padding:clamp(38px,5.5vw,84px) 0;
+}
+.faq-page-banner .faq-page-heading{margin:0}
+.faq-page-banner .faq-page-heading p{color:var(--charcoal)}
