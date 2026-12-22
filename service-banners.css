@@ -46,3 +46,20 @@ body main .service-banner .extra-hero-image img {
 @media (prefers-reduced-motion: reduce) {
   body main .service-banner .extra-hero-image img { transition: none; }
 }
+
+/* Keep the label and title close on every service banner. */
+body main .service-banner .extra-hero-copy .eyebrow {
+  display: flex;
+  width: fit-content;
+  margin: 0;
+}
+body main .service-banner .extra-hero-copy h1 { margin: 10px 0 16px; }
+
+/* The consultation panel uses the homepage contact design. */
+body main .service-home-cta .contact-panel > div:first-child {
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
+body main .service-home-cta .contact-panel h2 { max-width: 850px; margin-inline: auto; }
+body main .service-home-cta .contact-panel p { margin: 17px auto 27px; max-width: 570px; }
