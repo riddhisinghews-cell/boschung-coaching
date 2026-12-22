@@ -53,7 +53,7 @@ html body main .booking-widget h3, html body main .booking-form h3 {
 }
 .booking-days button:disabled { cursor: default; color: #777b75; }
 .booking-days button:not(:disabled) { background: var(--soft, #f5f6ec); border-color: var(--line, #e2e3d8); font-weight: 700; }
-.booking-days button:not(:disabled):hover, .booking-slots button:hover { transform: translateY(-2px); border-color: #929a00; }
+.booking-days button:not(:disabled):hover, .booking-slots button:not(:disabled):hover { transform: translateY(-2px); border-color: #929a00; }
 .booking-days button[aria-pressed="true"], .booking-slots button[aria-pressed="true"] { background: var(--brand, #c7d301); color: #262824; border-color: var(--brand, #c7d301); }
 .booking-status { margin: 14px 0 0; font-size: 14px; }
 .booking-proposal { font-size: 13px; margin: 10px 0 0; }
@@ -134,4 +134,15 @@ html body main .booking-widget h3, html body main .booking-form h3 {
   .booking-names { grid-template-columns: 1fr; }
   .booking-days { gap: 2px; }
   .booking-days button { height: 36px; }
+}
+
+.booking-time-panel[aria-disabled="true"] .booking-slots button,
+.booking-time-panel[aria-disabled="true"] .booking-time-format button {
+  opacity: .48;
+  cursor: not-allowed;
+  transform: none;
+}
+.booking-time-panel[aria-disabled="true"] .booking-slots button {
+  background: #f0f1ed;
+  color: #666b63;
 }

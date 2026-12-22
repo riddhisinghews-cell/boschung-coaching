@@ -45,7 +45,7 @@
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const today = ["year", "month", "day"].map(t => parts.find(p => p.type === t).value).join("-");
   const current = Number(today.slice(0, 4)) * 12 + Number(today.slice(5, 7)) - 1;
-  let month = current, days = {}, selectedDay = "", selectedTime = "", requestId = 0, configured = false, busy = false, requestMode = false, hourFormat = 24;
+  let month = current, days = {}, selectedDay = "", selectedTime = "", disabledDay = "", requestId = 0, configured = false, busy = false, requestMode = false, hourFormat = 24;
   const monthKey = n => String(Math.floor(n / 12)).padStart(4, "0") + "-" + String(n % 12 + 1).padStart(2, "0");
   const monthDate = n => new Date(Date.UTC(Math.floor(n / 12), n % 12, 1));
   const monthLabel = n => new Intl.DateTimeFormat("de-CH", { month: "long", year: "numeric", timeZone: "UTC" }).format(monthDate(n));
@@ -96,7 +96,15 @@
       button.setAttribute("aria-controls", "booking-time-panel");
       if (available) button.addEventListener("click", () => {
         if (busy) return;
-        selectedDay = key; selectedTime = ""; result.hidden = true; error.hidden = true;
+        if (selectedDay === key) {
+          clearSelection(true);
+          renderCalendar();
+          status.textContent = "Tag abgewählt. Wählen Sie einen Tag, um eine Uhrzeit auszuwählen.";
+          daysEl.querySelector('[data-date="' + key + '"]')?.focus({ preventScroll: true });
+          return;
+        }
+        selectedDay = key; selectedTime = ""; disabledDay = ""; result.hidden = true; error.hidden = true;
+        status.textContent = requestMode ? "Wählen Sie eine gewünschte Uhrzeit." : "Wählen Sie eine verfügbare Uhrzeit.";
         syncForm();
         renderCalendar(); renderSlots();
         timeHeading.focus({ preventScroll: true });
@@ -109,19 +117,24 @@
     }
   }
   function renderSlots() {
-    slotsEl.replaceChildren(); timePanel.hidden = !selectedDay;
+    slotsEl.replaceChildren();
+    const slotDay = selectedDay || disabledDay;
+    timePanel.hidden = !slotDay;
+    timePanel.setAttribute("aria-disabled", String(!selectedDay));
+    formatButtons.forEach(button => { button.disabled = !selectedDay; });
     find("[data-time-selection]").textContent = selectedTime
       ? (requestMode ? "Wunschtermin: " : "Ausgewählt: ") + dateLabel(selectedTime) + ", " + timeDisplay(selectedTime)
-      : "";
+      : disabledDay && !selectedDay ? "Wählen Sie zuerst einen Tag aus." : "";
     clearTime.hidden = !selectedTime;
-    if (!selectedDay) return;
     timeHeading.textContent = requestMode ? "Wunschzeit auswählen" : "Uhrzeit auswählen";
-    for (const [index, time] of (days[selectedDay] || []).entries()) {
+    if (!slotDay) return;
+    for (const [index, time] of (days[slotDay] || []).entries()) {
       const button = document.createElement("button"); button.type = "button"; button.textContent = timeLabel(time);
+      button.disabled = !selectedDay;
       button.style.setProperty("--slot-index", Math.min(index, 5));
       button.setAttribute("aria-pressed", String(time === selectedTime));
       button.addEventListener("click", () => {
-        if (busy) return;
+        if (busy || !selectedDay) return;
         selectedTime = time; renderSlots(); result.hidden = true; error.hidden = true;
         syncForm();
         if (configured) form.elements.firstName.focus();
@@ -150,10 +163,11 @@
     submitLabel.textContent = bookingSelected ? (requestMode ? "Terminanfrage vorbereiten" : "Termin buchen") : "E-Mail vorbereiten";
     emailReady.hidden = true;
   }
-  function clearSelection() {
-    selectedDay = ""; selectedTime = ""; timePanel.hidden = true;
+  function clearSelection(keepTimesDisabled = false) {
+    disabledDay = keepTimesDisabled ? selectedDay : "";
+    selectedDay = ""; selectedTime = "";
     result.hidden = true; error.hidden = true;
-    syncForm();
+    renderSlots(); syncForm();
   }
   async function loadMonth(direction = 0) {
     const id = ++requestId;
