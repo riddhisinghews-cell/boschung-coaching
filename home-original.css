@@ -1,0 +1,128 @@
+/* Homepage banner restored from the original botanical design. */
+html body #header {
+  position: fixed; top: 0; left: 0; right: 0; width: 100%;
+  background: transparent; color: #fff; border: 0; box-shadow: none;
+  backdrop-filter: none; padding: 28px 12px 0;
+  pointer-events: none;
+}
+html body #header .nav {
+  pointer-events: auto; width: min(1100px, calc(100% - 24px));
+  min-height: 64px; padding: 5px 16px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; border: 1px solid #e2e3d8; border-radius: 40px;
+  background: #fff; color: #2d2e2d; box-shadow: 0 4px 16px #00000012;
+}
+html body #header .logo { width: clamp(145px, 12vw, 165px); flex: 0 0 auto; }
+html body #header .logo .bc-logo-day { display: block; }
+html body #header .logo .bc-logo-overlay { display: none; }
+html body #header .nav-links {
+  display: flex; position: static; align-items: center; flex-direction: row;
+  gap: clamp(12px, 1.5vw, 24px); background: transparent; color: #2d2e2d;
+  padding: 0; margin: 0; border: 0; box-shadow: none;
+}
+html body #header .nav-links a:not(.btn) { color: #2d2e2d; font-size: 14px; }
+html body #header .nav > .btn {
+  display: inline-flex; white-space: nowrap; min-height: 48px;
+  padding: 6px 7px 6px 18px; gap: 12px; font-size: 14px;
+}
+html body #header .nav-links .mobile-cta, html body #header .menu-toggle { display: none; }
+html body #header.scrolled {
+  padding: 0 12px; background: #fff; color: #2d2e2d;
+  border-bottom: 1px solid #e2e3d8; box-shadow: 0 4px 20px #20202012;
+}
+html body #header.scrolled .nav { border: 0; box-shadow: none; }
+
+html body .hero#start {
+  position: relative; isolation: isolate; display: flex; align-items: center;
+  justify-content: flex-start; width: calc(100% - 24px); max-width: none;
+  min-height: calc(100svh - 24px); margin: 12px;
+  overflow: hidden; border-radius: 26px; background: #263124; color: #fff;
+}
+html body .hero#start .hero-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  background: #263124; z-index: -1;
+}
+html body .hero#start .hero-photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  filter: none; transform: none;
+}
+html body .hero#start .hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #1c211bb3 0%, #20271d66 40%, #18201518 78%),
+    linear-gradient(0deg, #17201666, transparent 23%);
+}
+html body .hero#start .hero-copy {
+  display: block; width: 100%; max-width: none; text-align: left;
+  padding: clamp(120px, 16vh, 180px) clamp(28px, 4vw, 76px) 110px;
+  position: relative; z-index: 1;
+}
+html body .hero#start .hero-intro {
+  width: min(100%, 680px); max-width: 680px; container-type: normal;
+}
+html body .hero#start .hero-label {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+  border: 1px solid #ffffff55; border-radius: 30px; background: #ffffff18;
+  color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase;
+}
+html body .hero#start .hero-label i, html body .hero#start .hero-bottom i {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c7d301;
+}
+html body .hero#start .hero-intro h1 {
+  margin: 30px 0 20px; max-width: 100%; color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(43px, 4.1vw, 82px) !important; font-weight: 400;
+  line-height: .99; letter-spacing: -.045em; text-shadow: 0 2px 15px #0003;
+}
+html body .hero#start .hero-intro h1 > span {
+  display: block; white-space: normal !important; font: inherit !important; letter-spacing: inherit;
+}
+html body .hero#start .hero-intro h1 > span + span { color: #f4f3e4; }
+html body .hero#start .hero-intro p {
+  max-width: 535px; margin: 0; color: #f5f6ed; font-size: clamp(15px, 1.1vw, 19px) !important;
+  line-height: 1.6; text-align: left;
+}
+html body .hero#start .actions { display: flex; justify-content: flex-start; gap: 12px; margin: 28px 0 0; }
+html body .hero#start .actions .btn {
+  display: inline-flex; background: #c7d301; color: #2d2e2d; border-color: #c7d301;
+  min-height: 52px; padding: 6px 7px 6px 22px; gap: 16px;
+}
+html body .hero#start .actions .btn-icon,
+html body #header:not(.scrolled) .nav > .btn .btn-icon {
+  background: #fff; color: #303332; width: 38px; height: 38px;
+}
+html body .hero#start .hero-bottom {
+  position: absolute; left: clamp(28px, 4vw, 76px); bottom: 28px; z-index: 1;
+  display: flex; align-items: center; gap: 16px; color: #f5f6ed; font-size: 11px;
+}
+html body .hero#start .hero-bottom i { width: 6px; height: 6px; }
+html body .hero#start .hero-scroll {
+  position: absolute; right: 30%; bottom: 40px; z-index: 1; color: #f5f6ed;
+  font-size: 9px; letter-spacing: .13em; text-transform: uppercase; text-align: center;
+}
+html body .hero#start .hero-scroll i { display: block; width: 1px; height: 32px; margin: 10px auto 0; background: #c7d301; }
+@media (max-width: 850px) {
+  html body #header { padding-top: 14px; }
+  html body #header.scrolled { padding-top: 0; }
+  html body #header .nav { width: calc(100% - 12px); min-height: 64px; }
+  html body #header .nav > .btn { display: none; }
+  html body #header .menu-toggle { display: grid; place-items: center; border: 0; background: transparent; padding: 9px; }
+  html body #header .nav-links {
+    display: none; position: absolute; top: calc(100% + 6px); left: 18px; right: 18px;
+    flex-direction: column; align-items: stretch; padding: 20px;
+    background: white; border-radius: 20px; box-shadow: 0 12px 28px #0002;
+  }
+  html body #header .nav-links.open { display: flex; }
+  html body #header .nav-links .mobile-cta { display: inline-flex; }
+  html body .hero#start .hero-photo img { object-position: 42% center; }
+  html body .hero#start .hero-scroll { display: none; }
+}
+@media (max-width: 520px) {
+  html body .hero#start { width: calc(100% - 16px); margin: 8px; border-radius: 20px; min-height: calc(100svh - 16px); }
+  html body .hero#start .hero-copy { padding: 110px 20px 100px; }
+  html body .hero#start .hero-intro h1 { font-size: clamp(29px, 9.2vw, 49px) !important; }
+  html body .hero#start .actions { align-items: flex-start; flex-direction: column; }
+  html body .hero#start .hero-bottom { left: 20px; right: 20px; bottom: 20px; flex-wrap: wrap; gap: 8px; font-size: 10px; }
+  html body .hero#start .hero-photo::after { background: #1c211b99; }
+}
+@media print { html body #header { position: static; } }
