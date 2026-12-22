@@ -1,0 +1,117 @@
+
+/* Einzelcoaching detail page */
+body main.ec-detail .ec-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 300px;
+  background: #363736;
+  color: white;
+}
+.ec-detail .ec-banner-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+  z-index: -2;
+}
+.ec-detail .ec-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(27,33,24,.89), rgba(27,33,24,.70) 58%, rgba(27,33,24,.43));
+}
+.ec-detail .ec-banner-inner { padding: 60px 0; }
+body main.ec-detail .ec-banner h1 {
+  color: #fff;
+  margin: 0;
+  font-size: clamp(42px, 5.2vw, 76px);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+.ec-detail .ec-banner h1::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  margin-top: 19px;
+  border-radius: 4px;
+  background: var(--brand);
+}
+.ec-detail .ec-breadcrumb {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  padding: 0;
+  margin: 19px 0 0;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ec-detail .ec-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ec-detail .ec-breadcrumb [aria-current] { color: #e7ed84; }
+.ec-detail .ec-body { padding: clamp(38px, 5vw, 76px) 0; }
+.ec-detail .ec-content {
+  width: min(calc(100% - 2 * var(--gutter)), 1120px);
+  margin-inline: auto;
+}
+body main.ec-detail .ec-block { margin-bottom: clamp(30px, 4vw, 56px); }
+body main.ec-detail .ec-block h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  margin: 0 0 18px;
+}
+body main.ec-detail .ec-block p { margin: 0; line-height: 1.7; }
+.ec-detail .ec-situations {
+  background: var(--soft, #f5f6ec);
+  padding: clamp(18px, 2.3vw, 30px);
+  border-radius: 16px;
+}
+.ec-detail .ec-situations ul { list-style: none; margin: 0; padding: 0; }
+.ec-detail .ec-situations li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid #dce0cc;
+}
+.ec-detail .ec-situations li:first-child { padding-top: 0; }
+.ec-detail .ec-situations li:last-child { border: 0; padding-bottom: 0; }
+.ec-detail .ec-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--ink);
+  font-weight: 700;
+}
+body main.ec-detail .ec-situations h3 { font-size: clamp(19px, 1.8vw, 25px); margin: 0 0 4px; }
+.ec-detail .service-home-cta { padding: 0; margin: 0 0 24px; }
+.ec-detail .service-home-cta .wrap { width: 100%; }
+.ec-detail .service-home-cta .contact-panel {
+  background: var(--soft, #f5f6ec);
+  border: 1px solid var(--line, #e2e3d8);
+  border-radius: 18px;
+  padding: clamp(24px, 3vw, 42px);
+}
+body main.ec-detail .service-home-cta .contact-panel > div:first-child { text-align: left; margin: 0; max-width: none; }
+body main.ec-detail .service-home-cta .contact-panel h2 { margin: 12px 0; }
+body main.ec-detail .service-home-cta .contact-panel p { margin: 0 0 20px; }
+.ec-detail .ec-return { display: inline-flex; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 767px) {
+  body main.ec-detail .ec-banner { min-height: 220px; }
+  .ec-detail .ec-banner-inner { padding: 36px 0; }
+  .ec-detail .ec-breadcrumb { gap: 8px; font-size: 12px; }
+}
