@@ -16,8 +16,8 @@ if (home.includes(start)) {
   if (!home.includes(anchor)) throw Error("Missing homepage contact section");
   home = home.replace(anchor, start + "\n" + component + "\n" + end + "\n" + anchor);
 }
-if (!home.includes('href="booking.css"')) {
-  home = home.replace("</head>", '<link rel="stylesheet" href="booking.css"><script src="booking.js" defer></script></head>');
+if (!home.includes('href="booking.css?v=2"')) {
+  home = home.replace("</head>", '<link rel="stylesheet" href="booking.css?v=2"><script src="booking.js?v=2" defer></script></head>');
 }
 await write("index.html", home);
 
@@ -32,8 +32,8 @@ const contactOptions = contact.indexOf('<section class="extra-section reveal">')
 const optionsEnd = contact.indexOf("</section>", contactOptions) + "</section>".length;
 if (contactOptions < 0 || optionsEnd < "</section>".length) throw Error("Missing Contact options");
 contact = contact.slice(0, optionsEnd) + "\n" + start + "\n" + component + "\n" + end + contact.slice(optionsEnd);
-if (!contact.includes('href="booking.css"')) {
-  contact = contact.replace("</head>", '<link rel="stylesheet" href="booking.css"><script src="booking.js" defer></script></head>');
+if (!contact.includes('href="booking.css?v=2"')) {
+  contact = contact.replace("</head>", '<link rel="stylesheet" href="booking.css?v=2"><script src="booking.js?v=2" defer></script></head>');
 }
 await write("kontakt.html", contact);
 // Match the existing homepage CTA, as requested in the Angebote comment.
@@ -47,6 +47,6 @@ if (a >= 0) {
   if (b < 0 || homeStart < 0) throw Error("Missing CTA");
   const cta = home.slice(homeStart, homeEnd).replace('id="kontakt"', 'id="angebote-kontakt"').replace('class="section contact"', 'class="section contact offers-home-contact"');
   offers = offers.slice(0, a) + cta + offers.slice(b + "</section>".length);
-  if (!offers.includes('href="booking.css"')) offers = offers.replace("</head>", '<link rel="stylesheet" href="booking.css"></head>');
+  if (!offers.includes('href="booking.css?v=2"')) offers = offers.replace("</head>", '<link rel="stylesheet" href="booking.css?v=2"></head>');
   await write("angebote.html", offers);
 }

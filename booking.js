@@ -35,12 +35,17 @@
   const submit = find("[data-submit]"), submitLabel = find("[data-submit-label]");
   const proposal = find("[data-booking-proposal]"), emailReady = find("[data-email-ready]");
   const timePanel = find("[data-time-panel]"), demoNote = find("[data-demo-note]");
+  const timeHeading = timePanel.querySelector("h4");
+  timePanel.id = "booking-time-panel";
+  timeHeading.id = "booking-time-title";
+  timeHeading.tabIndex = -1;
+  timePanel.setAttribute("aria-labelledby", timeHeading.id);
   const clearTime = find("[data-clear-time]"), demoBookingNote = find("[data-demo-booking-note]");
   const formatButtons = [...root.querySelectorAll("[data-format]")];
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const today = ["year", "month", "day"].map(t => parts.find(p => p.type === t).value).join("-");
   const current = Number(today.slice(0, 4)) * 12 + Number(today.slice(5, 7)) - 1;
-  let month = current, days = {}, selectedDay = "", selectedTime = "", requestId = 0, configured = false, busy = false, demo = false, hourFormat = 24;
+  let month = current, days = {}, selectedDay = "", selectedTime = "", requestId = 0, configured = false, busy = false, requestMode = false, hourFormat = 24;
   const monthKey = n => String(Math.floor(n / 12)).padStart(4, "0") + "-" + String(n % 12 + 1).padStart(2, "0");
   const monthDate = n => new Date(Date.UTC(Math.floor(n / 12), n % 12, 1));
   const monthLabel = n => new Intl.DateTimeFormat("de-CH", { month: "long", year: "numeric", timeZone: "UTC" }).format(monthDate(n));
@@ -49,23 +54,31 @@
     hour: "2-digit", minute: "2-digit", hourCycle: hourFormat === 12 ? "h12" : "h23", timeZone: "Europe/Zurich"
   }).format(new Date(date));
   const timeDisplay = date => timeLabel(date) + (hourFormat === 24 ? " Uhr" : "");
-  const previewHost = location.hostname === "booking-motion.boschung-coaching.pages.dev" ||
-    (["localhost", "127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).get("booking-demo") === "1");
-  function sampleDays(key) {
+  // These are preferences for an email enquiry, never provider availability.
+  function zurichInstant(day, hour, minute) {
+    const target = Date.parse(day + "T" + String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0") + ":00Z");
+    const formatter = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const parts = Object.fromEntries(formatter.formatToParts(new Date(target)).map(p => [p.type, p.value]));
+    const localAsUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+    return new Date(target + target - localAsUTC).toISOString();
+  }
+  function requestDays(key) {
     const result = {};
     const first = new Date(key + "-01T12:00:00Z");
     const end = new Date(Date.parse(today + "T12:00:00Z") + 45 * 86400000);
     for (let date = first; date.getUTCMonth() === first.getUTCMonth(); date = new Date(date.getTime() + 86400000)) {
       const day = date.toISOString().slice(0, 10);
       if (day <= today || date > end || [0, 6].includes(date.getUTCDay())) continue;
-      result[day] = ["08:00", "09:30", "12:00", "14:00"].map(time => day + "T" + time + ":00Z");
+      result[day] = Array.from({ length: 16 }, (_, i) => zurichInstant(day, 9 + Math.floor(i / 2), (i % 2) * 30))
+        .filter(time => Date.parse(time) > Date.now());
+      if (!result[day].length) delete result[day];
     }
     return result;
   }
   function renderCalendar() {
     find("[data-month]").textContent = monthLabel(month);
-    prev.disabled = busy || month <= current - 12;
-    next.disabled = busy || month >= current + 11;
+    prev.disabled = busy || month <= (requestMode ? current : current - 12);
+    next.disabled = busy || month >= current + (requestMode ? 2 : 11);
     daysEl.replaceChildren();
     const first = monthDate(month), offset = (first.getUTCDay() + 6) % 7;
     const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
@@ -77,15 +90,20 @@
       button.dataset.date = key;
       const available = Boolean(days[key] && days[key].length && key >= today);
       button.disabled = !available;
-      button.setAttribute("aria-label", i + ". " + monthLabel(month) + (available ? (demo ? ", Beispieltermine" : ", verfügbar") : ", nicht verfügbar"));
+      button.setAttribute("aria-label", i + ". " + monthLabel(month) + (available ? (requestMode ? ", Wunschtag auswählen" : ", verfügbar") : ", nicht verfügbar"));
       button.setAttribute("aria-pressed", String(key === selectedDay));
       button.setAttribute("aria-expanded", String(key === selectedDay));
+      button.setAttribute("aria-controls", "booking-time-panel");
       if (available) button.addEventListener("click", () => {
         if (busy) return;
         selectedDay = key; selectedTime = ""; result.hidden = true; error.hidden = true;
         syncForm();
         renderCalendar(); renderSlots();
-        daysEl.querySelector('[data-date="' + key + '"]')?.focus({ preventScroll: true });
+        timeHeading.focus({ preventScroll: true });
+        const bounds = timePanel.getBoundingClientRect();
+        if (bounds.bottom > window.innerHeight || bounds.top < 90) {
+          timePanel.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+        }
       });
       daysEl.append(button);
     }
@@ -93,10 +111,11 @@
   function renderSlots() {
     slotsEl.replaceChildren(); timePanel.hidden = !selectedDay;
     find("[data-time-selection]").textContent = selectedTime
-      ? (demo ? "Beispielauswahl: " : "Ausgewählt: ") + dateLabel(selectedTime) + ", " + timeDisplay(selectedTime)
+      ? (requestMode ? "Wunschtermin: " : "Ausgewählt: ") + dateLabel(selectedTime) + ", " + timeDisplay(selectedTime)
       : "";
     clearTime.hidden = !selectedTime;
     if (!selectedDay) return;
+    timeHeading.textContent = requestMode ? "Wunschzeit auswählen" : "Uhrzeit auswählen";
     for (const [index, time] of (days[selectedDay] || []).entries()) {
       const button = document.createElement("button"); button.type = "button"; button.textContent = timeLabel(time);
       button.style.setProperty("--slot-index", Math.min(index, 5));
@@ -112,9 +131,9 @@
     }
   }
   function syncForm() {
-    const bookingSelected = Boolean(selectedTime && (configured || demo));
-    submit.disabled = busy || (demo && bookingSelected && !configured);
-    demoBookingNote.hidden = !(demo && bookingSelected && !configured);
+    const bookingSelected = Boolean(selectedTime && (configured || requestMode));
+    submit.disabled = busy;
+    demoBookingNote.hidden = true;
     const enquiryName = find("[data-enquiry-name]"), bookingNames = find("[data-booking-names]"), bookingPhone = find("[data-booking-phone]");
     enquiryName.hidden = bookingSelected;
     form.elements.enquiryName.disabled = bookingSelected;
@@ -125,10 +144,10 @@
     form.elements.phone.disabled = !bookingSelected;
     find("[data-form-title]").textContent = bookingSelected ? "Ihre Angaben" : "Kein passender Termin?";
     find("[data-selected]").textContent = bookingSelected
-      ? (demo ? "Beispielauswahl: " : "") + dateLabel(selectedTime) + ", " + timeDisplay(selectedTime) + " · Europe/Zurich"
+      ? (requestMode ? "Wunschtermin: " : "") + dateLabel(selectedTime) + ", " + timeDisplay(selectedTime) + " · Europe/Zurich"
       : "Hinterlassen Sie mir eine Nachricht. Gemeinsam finden wir einen passenden Zeitpunkt.";
     form.elements.message.required = !bookingSelected;
-    submitLabel.textContent = bookingSelected ? "Termin buchen" : "E-Mail vorbereiten";
+    submitLabel.textContent = bookingSelected ? (requestMode ? "Terminanfrage vorbereiten" : "Termin buchen") : "E-Mail vorbereiten";
     emailReady.hidden = true;
   }
   function clearSelection() {
@@ -152,16 +171,21 @@
       if (id !== requestId) return;
       if (!response.ok) throw new Error("availability");
       configured = data.configured === true;
-      demo = !configured && previewHost;
-      if (demoNote) demoNote.hidden = !demo;
+      requestMode = !configured;
+      if (demoNote) {
+        demoNote.hidden = !requestMode;
+        demoNote.textContent = "Wunschtermin auswählen · Der Termin wird nach Rückmeldung bestätigt.";
+      }
       if (month < current) {
         status.textContent = "Vergangene Monate enthalten keine buchbaren Termine.";
         renderCalendar(); syncForm(); return;
       }
       if (!configured) {
-        days = demo ? sampleDays(monthKey(month)) : {};
-        status.textContent = demo ? "Wählen Sie einen Beispieltag, um die Uhrzeiten anzusehen."
-          : "Die Online-Buchung ist noch nicht freigeschaltet. Sie können mir eine E-Mail-Anfrage vorbereiten.";
+        days = requestDays(monthKey(month));
+        status.textContent = Object.keys(days).length
+          ? "Wählen Sie einen Tag, um die gewünschte Uhrzeit auszuwählen."
+          : "Für diesen Monat können Sie keinen Wunschtermin auswählen.";
+        if (proposal) proposal.hidden = true;
         renderCalendar(); syncForm(); return;
       }
       if (proposal) proposal.hidden = true;
@@ -175,8 +199,8 @@
       retry.hidden = false; renderCalendar();
     }
   }
-  prev.addEventListener("click", () => { if (!busy && month > current - 12) { month--; loadMonth(-1); } });
-  next.addEventListener("click", () => { if (!busy && month < current + 11) { month++; loadMonth(1); } });
+  prev.addEventListener("click", () => { if (!busy && month > (requestMode ? current : current - 12)) { month--; loadMonth(-1); } });
+  next.addEventListener("click", () => { if (!busy && month < current + (requestMode ? 2 : 11)) { month++; loadMonth(1); } });
   retry.addEventListener("click", () => loadMonth());
   clearTime.addEventListener("click", () => {
     if (busy) return;
@@ -191,7 +215,7 @@
   form.addEventListener("input", () => { emailReady.hidden = true; });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (busy || (demo && selectedTime && !configured)) return;
+    if (busy) return;
     error.hidden = true;
     const fields = new FormData(form);
     const invalid = [...form.querySelectorAll("input, textarea")].find(el => !el.disabled && (
@@ -202,9 +226,10 @@
     }
     if (!selectedTime || !configured) {
       const lines = [
-        "Name: " + String(fields.get("enquiryName") || "").trim(),
+        "Name: " + (selectedTime ? [fields.get("firstName"), fields.get("lastName")].join(" ").trim() : String(fields.get("enquiryName") || "").trim()),
         "E-Mail: " + String(fields.get("email") || "").trim(),
         ...(fields.get("phone") ? ["Telefon: " + String(fields.get("phone")).trim()] : []),
+        ...(selectedTime ? ["Wunschtermin: " + dateLabel(selectedTime) + ", " + timeDisplay(selectedTime) + " (Europe/Zurich)"] : []),
         "", String(fields.get("message") || "").trim()
       ];
       find("[data-email-link]").href = "mailto:welcome@boschungcoaching.ch?subject=" +

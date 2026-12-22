@@ -67,6 +67,19 @@ html body main .booking-widget h3, html body main .booking-form h3 {
 .booking-time-format button[aria-pressed="true"] { background: var(--deep, #363736); color: white; }
 .booking-slots button { flex: 1 1 85px; border: 1px solid var(--line, #e2e3d8); border-radius: 10px; padding: 10px 12px; background: #fff; }
 .booking-slots button[aria-pressed="true"] { background: var(--brand, #c7d301); }
+.booking-time-panel { scroll-margin-top: 100px; }
+.booking-time-header h4:focus { outline: none; }
+.booking-time-panel .booking-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.booking-time-panel .booking-slots button {
+  min-width: 0; padding: 10px 5px; font-size: 14px;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+@media (max-width: 480px) {
+  .booking-time-panel .booking-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .booking-time-selection { margin: 10px 0 0; font-size: 14px; color: var(--charcoal, #545556); }
 .booking-time-selection:empty { display: none; }
 .booking-clear-time { border: 0; padding: 3px 0; background: transparent; color: var(--charcoal, #545556); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
