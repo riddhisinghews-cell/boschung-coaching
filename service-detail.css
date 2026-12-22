@@ -155,3 +155,49 @@ body main.service-detail .detail-block h2 {
 @media (prefers-reduced-motion: reduce) {
   .service-detail *, .service-detail *::before, .service-detail *::after { scroll-behavior: auto !important; }
 }
+
+/* Readable service copy and a consistent return button. */
+html body main.service-detail .detail-block > p,
+html body main.service-detail .detail-list li p,
+html body main.service-detail .detail-statement {
+  font-size: clamp(16px, 1.4vw, 18px) !important;
+  line-height: 1.65;
+}
+.service-detail .detail-list li { font-size: clamp(16px, 1.4vw, 18px); }
+.service-detail .detail-return {
+  margin-top: clamp(24px, 3vw, 42px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line, #e2e3d8);
+}
+body main.service-detail .detail-return .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 50px;
+  padding: 6px 7px 6px 20px;
+  border: 1px solid #c8cbbd;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--ink, #2d2e2d);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+body main.service-detail .detail-return .btn .btn-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink, #2d2e2d);
+  color: white;
+}
+.service-detail .detail-return .btn-icon svg { width: 18px; height: 18px; }
+body main.service-detail .detail-return .btn:hover,
+body main.service-detail .detail-return .btn:focus-visible {
+  background: var(--brand, #c7d301);
+  border-color: var(--brand, #c7d301);
+}
