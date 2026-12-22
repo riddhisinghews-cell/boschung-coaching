@@ -63,3 +63,112 @@ body main .service-home-cta .contact-panel > div:first-child {
 }
 body main .service-home-cta .contact-panel h2 { max-width: 850px; margin-inline: auto; }
 body main .service-home-cta .contact-panel p { margin: 17px auto 27px; max-width: 570px; }
+
+/* Service details: introduction and cards. */
+body main .service-focus {
+  background: var(--deep, #363736);
+  color: #fff;
+  padding: clamp(48px, 6.5vw, 96px) 0;
+}
+body main .service-focus-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: start;
+}
+body main .service-focus-intro .eyebrow {
+  display: flex;
+  width: fit-content;
+  color: #fff;
+  margin: 0 0 16px;
+}
+body main .service-focus-intro h2 {
+  color: #fff;
+  margin: 0;
+  max-width: 13ch;
+}
+body main .service-focus-intro .extra-back { margin: 26px 0 0; }
+body main .service-focus-intro .service-back-button {
+  color: #fff;
+  background: transparent;
+  border: 1px solid #777975;
+  text-decoration: none;
+}
+body main .service-focus-intro .service-back-button:hover,
+body main .service-focus-intro .service-back-button:focus-visible {
+  background: var(--brand);
+  color: var(--ink);
+  border-color: var(--brand);
+}
+body main .service-focus-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+body main .service-focus-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 2.3vw, 34px);
+  border: 1px solid #5c5e59;
+  border-radius: 20px;
+  background: #414340;
+  color: #fff;
+}
+body main .service-focus-card:first-child {
+  grid-row: span 2;
+  background: var(--brand, #c7d301);
+  border-color: var(--brand, #c7d301);
+  color: var(--ink, #2d2e2d);
+}
+body main .service-focus-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #50534b;
+  color: var(--brand, #c7d301);
+  margin-bottom: 22px;
+}
+body main .service-focus-card:first-child .service-focus-icon {
+  background: #aab500;
+  color: var(--ink, #2d2e2d);
+  margin-bottom: auto;
+}
+body main .service-focus-icon svg { width: 22px; height: 22px; }
+body main .service-focus-number {
+  position: absolute;
+  right: 22px;
+  top: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  opacity: .8;
+}
+body main .service-focus-card h3 {
+  color: inherit;
+  margin: 0 0 8px;
+  font-size: clamp(21px, 1.7vw, 28px);
+  line-height: 1.2;
+}
+body main .service-focus-card p {
+  color: inherit;
+  margin: 0;
+  line-height: 1.55;
+}
+@media (min-width: 901px) {
+  body main .service-focus-card:first-child { justify-content: flex-start; }
+  body main .service-focus-card:first-child h3 { margin-top: 38px; }
+}
+@media (max-width: 900px) {
+  body main .service-focus-layout { grid-template-columns: 1fr; gap: 28px; }
+  body main .service-focus-intro h2 { max-width: none; }
+  body main .service-focus-card:first-child { grid-row: auto; }
+}
+@media (max-width: 600px) {
+  body main .service-focus-cards { grid-template-columns: 1fr; gap: 12px; }
+  body main .service-focus-card:first-child .service-focus-icon { margin-bottom: 22px; }
+}
