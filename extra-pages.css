@@ -60,3 +60,23 @@
 .extra-faq .plus{border:0}
 .extra-faq .plus:before{position:static;transform:none;background:none;width:auto;height:auto}
 .extra-faq .plus:after{content:none}
+
+/* Contact banner follows the shared two-column banner proportions. */
+.contact-hero { padding: clamp(28px, 3.5vw, 54px) 0; }
+.contact-hero .extra-hero-grid {
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+}
+.contact-hero .extra-hero-copy { min-width: 0; }
+.contact-hero .extra-hero-copy h1 { margin: 12px 0 16px; max-width: none; }
+.contact-hero .extra-hero-image { padding: 0; min-width: 0; }
+.contact-hero .extra-hero-image::before { content: none; }
+.contact-hero .extra-hero-image img { height: clamp(245px, 24vw, 360px); }
+@media (max-width: 800px) {
+  .contact-hero .extra-hero-grid { gap: 22px; }
+}
+@media (max-width: 680px) {
+  .contact-hero .extra-hero-grid { grid-template-columns: 1fr; }
+  .contact-hero .extra-hero-image img { height: clamp(190px, 54vw, 300px); }
+}

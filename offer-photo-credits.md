@@ -15,3 +15,5 @@ Stock photographs from Pexels, downloaded for the offers page.
 - Offers — [Two women having a conversation](https://www.pexels.com/photo/two-women-having-a-conversation-7433930/) by Vlada Karpovich, Pexels.
 - Method — [A woman listening to a person talking](https://www.pexels.com/photo/a-woman-listening-to-a-person-talking-7176185/) by SHVETS production, Pexels.
 - About — [Woman walking by a mountain lake](https://www.pexels.com/photo/woman-walking-on-footpath-by-lake-in-village-in-mountains-18516963/) by Foto Art Events, Pexels.
+
+- Contact — [Photo of home office](https://www.pexels.com/photo/photo-of-home-office-12202404/) by Samuel Peter, Pexels.

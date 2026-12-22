@@ -51,3 +51,11 @@ body.inner-page main .method-invite-banner :is(h2, p, .eyebrow) { color: #fff; }
   .method-main *, .method-main *::before, .method-main *::after { animation: none !important; transition: none !important; }
   .method-main .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* Keep the two headline lines together within the available banner column. */
+.method-hero-copy { container-type: inline-size; min-width: 0; }
+html body main .method-hero-copy h1 {
+  max-width: none;
+  font-size: min(var(--site-h1), 10.2cqi) !important;
+}
+.method-hero-copy h1 > span { display: block; white-space: nowrap; }
