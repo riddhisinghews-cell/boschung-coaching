@@ -115,3 +115,16 @@ body main.ec-detail .service-home-cta .contact-panel p { margin: 0 0 20px; }
   .ec-detail .ec-banner-inner { padding: 36px 0; }
   .ec-detail .ec-breadcrumb { gap: 8px; font-size: 12px; }
 }
+
+.ec-detail .ec-block p + p { margin-top: 16px; }
+.ec-detail .ec-reference-list h3 { margin: 0 0 14px; }
+.ec-detail .ec-reference-list li { align-items: center; }
+.ec-detail .service-home-cta .contact-panel .ec-statement {
+  padding: 16px 20px;
+  margin: 0 0 22px;
+  border-left: 4px solid var(--brand);
+  background: var(--tint, #edf0c9);
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 700;
+}
