@@ -136,13 +136,4 @@ html body main .booking-widget h3, html body main .booking-form h3 {
   .booking-days button { height: 36px; }
 }
 
-.booking-time-panel[aria-disabled="true"] .booking-slots button,
-.booking-time-panel[aria-disabled="true"] .booking-time-format button {
-  opacity: .48;
-  cursor: not-allowed;
-  transform: none;
-}
-.booking-time-panel[aria-disabled="true"] .booking-slots button {
-  background: #f0f1ed;
-  color: #666b63;
-}
+.booking-time-panel[hidden] { display: none !important; }
