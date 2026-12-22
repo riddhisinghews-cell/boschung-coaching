@@ -201,3 +201,37 @@ body main.service-detail .detail-return .btn:focus-visible {
   background: var(--brand, #c7d301);
   border-color: var(--brand, #c7d301);
 }
+
+/* Service overview below the banner */
+.service-detail .detail-overview {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  margin-bottom: clamp(38px, 5vw, 72px);
+}
+.service-detail .detail-overview-image {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 1.18;
+  background: var(--soft, #f5f6ec);
+}
+.service-detail .detail-overview-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.service-detail .detail-overview-copy { min-width: 0; }
+.service-detail .detail-overview-copy .detail-block { margin: 0; }
+.service-detail .detail-overview-copy .detail-label { margin-bottom: 14px; }
+@media (max-width: 780px) {
+  .service-detail .detail-overview { grid-template-columns: 1fr; gap: 24px; }
+  .service-detail .detail-overview-image { aspect-ratio: 1.65; border-radius: 16px; }
+}
+@media (max-width: 480px) {
+  .service-detail .detail-overview-image { aspect-ratio: 1.4; }
+}
