@@ -17,3 +17,15 @@ Stock photographs from Pexels, downloaded for the offers page.
 - About — [Woman walking by a mountain lake](https://www.pexels.com/photo/woman-walking-on-footpath-by-lake-in-village-in-mountains-18516963/) by Foto Art Events, Pexels.
 
 - Contact — [Photo of home office](https://www.pexels.com/photo/photo-of-home-office-12202404/) by Samuel Peter, Pexels.
+
+## Service and testimonials banner photography
+
+- Einzelcoaching — [Vitaly Gariev](https://www.pexels.com/photo/36765611/)
+- Teamcoaching — [Matheus Bertelli](https://www.pexels.com/photo/18999201/)
+- Karriere — [SHVETS production](https://www.pexels.com/photo/9052581/)
+- Externe Vertrauensperson — [ANTONI SHKRABA production](https://www.pexels.com/photo/8837579/)
+- Speed & Lunch — [Cliff Booth](https://www.pexels.com/photo/4058220/)
+- Walk & Talk — [Tobi](https://www.pexels.com/photo/591216/)
+- Referate — [Matheus Bertelli](https://www.pexels.com/photo/18999485/)
+- Clean up — [Jakub Zerdzicki](https://www.pexels.com/photo/34147402/)
+- Kundenstimmen — [Taiye Salawu](https://www.pexels.com/photo/36598335/)

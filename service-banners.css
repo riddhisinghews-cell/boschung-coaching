@@ -1,0 +1,48 @@
+/* Service banners follow the approved About and Offers banner dimensions. */
+body main .service-banner {
+  background: var(--soft);
+  padding: clamp(28px, 3.5vw, 54px) 0;
+}
+body main .service-banner .extra-hero-grid {
+  max-width: var(--max);
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+}
+body main .service-banner .extra-hero-copy { min-width: 0; }
+body main .service-banner .extra-hero-copy h1 {
+  max-width: none;
+  font-size: clamp(32px, 4.5vw, 60px) !important;
+  line-height: 1.06;
+  margin: 20px 0 16px;
+}
+body main .service-banner .extra-hero-copy p { max-width: 48ch; }
+body main .service-banner .extra-hero-image { padding: 0; min-width: 0; }
+body main .service-banner .extra-hero-image::before { content: none; }
+body main .service-banner .extra-hero-image img {
+  display: block;
+  width: 100%;
+  height: clamp(245px, 24vw, 360px);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+}
+.service-back-button { text-decoration: none; }
+.extra-back:has(.service-back-button) { margin-top: 30px; }
+@media (min-width: 651px) {
+  body main .service-banner { display: grid; align-items: center; min-height: clamp(383px, calc(13.28vw + 281px), 417px); }
+}
+@media (min-width: 1025px) {
+  body main .service-banner { min-height: clamp(417px, calc(9.5vw + 319px), 478px); }
+}
+@media (min-width: 651px) and (max-width: 800px) {
+  body main .service-banner .extra-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 22px; }
+}
+@media (max-width: 650px) {
+  body main .service-banner { display: grid; align-content: center; min-height: clamp(550px, calc(630px - 18vw), 600px); }
+  body main .service-banner .extra-hero-grid { grid-template-columns: 1fr; gap: 22px; }
+  body main .service-banner .extra-hero-image img { height: clamp(190px, 54vw, 300px); border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body main .service-banner .extra-hero-image img { transition: none; }
+}
